@@ -5,187 +5,187 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="訓練紀錄">
 <meta name="application-name" content="訓練紀錄">
 <meta name="format-detection" content="telephone=no">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f5f7" id="themeColor">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFF4E6">
 <title>訓練紀錄 Workout Log</title>
 <style>
 :root{
-  --bg:#f4f5f7;--card:#ffffff;--text:#15171c;--muted:#6b7280;--line:#e4e6eb;
-  --accent:#ff5a1f;--accent-soft:#ffe9df;--accent-text:#ffffff;
-  --chip:#eceef2;--ok:#16a34a;--danger:#dc2626;--danger-soft:#fde8e8;
-  --nav:rgba(255,255,255,.94);--shadow:0 1px 3px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.04);
+  --pink:#FF5C93;--blue:#3CC8FF;--green:#5CE65C;--ink:#1E1B2E;
+  --cream:#FFF4E6;--card:#ffffff;--muted:#5b5670;--pink-soft:#FFE1EC;--blue-soft:#DDF5FF;--green-soft:#DFFADF;
+  --danger:#c81e4b;--line:#efe4d6;
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
   --sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
-  --navh:62px;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0f1115;--card:#1a1d24;--text:#f2f3f5;--muted:#9aa1ad;--line:#2a2e37;
-    --accent:#ff6a33;--accent-soft:#3a2218;--chip:#252932;--danger-soft:#3a1c1c;
-    --nav:rgba(22,24,30,.94);--shadow:none;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0f1115;--card:#1a1d24;--text:#f2f3f5;--muted:#9aa1ad;--line:#2a2e37;
-  --accent:#ff6a33;--accent-soft:#3a2218;--chip:#252932;--danger-soft:#3a1c1c;
-  --nav:rgba(22,24,30,.94);--shadow:none;
+  --navh:64px;--bd:2.5px solid var(--ink);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);
+body{margin:0;color:var(--ink);background-color:var(--cream);
+  background-image:radial-gradient(rgba(255,92,147,.13) 1.6px,transparent 1.7px),radial-gradient(rgba(60,200,255,.13) 1.6px,transparent 1.7px);
+  background-size:26px 26px;background-position:0 0,13px 13px;
   font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Heiti TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
   font-size:16px;line-height:1.45;overscroll-behavior-y:none}
 button,a,input,select,textarea,label,.chip{touch-action:manipulation}
-input,select,textarea,button{font-family:inherit;font-size:16px;color:inherit}
-input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:46px;-webkit-appearance:none;appearance:none}
-textarea{min-height:80px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
-button{cursor:pointer;border:0;border-radius:12px;background:var(--chip);min-height:46px;padding:0 14px;font-weight:600}
-button:active{transform:scale(.97)}
+input,select,textarea,button{font-family:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;width:100%;min-height:48px;-webkit-appearance:none;appearance:none}
+input:disabled{background:#f1eee9;color:var(--muted)}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--blue);outline-offset:1px}
+button{cursor:pointer;border:2px solid var(--ink);border-radius:999px;background:#fff;min-height:48px;padding:0 16px;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .hidden{display:none!important}
-.top{position:sticky;top:0;z-index:20;background:var(--bg);
-  padding:calc(var(--sat) + 10px) calc(var(--sar) + 16px) 8px calc(var(--sal) + 16px);
-  display:flex;align-items:center;justify-content:space-between}
-.top h1{margin:0;font-size:22px;letter-spacing:.5px}
-.top h1 span{color:var(--accent)}
-.top .sub{color:var(--muted);font-size:14px}
-main{padding:0 calc(var(--sar) + 12px) calc(var(--navh) + var(--sab) + 140px) calc(var(--sal) + 12px);max-width:640px;margin:0 auto}
+svg.ic{width:1em;height:1em;vertical-align:-.12em}
+
+.top{position:sticky;top:0;z-index:20;background:var(--cream);
+  padding:calc(var(--sat) + 10px) calc(var(--sar) + 16px) 0 calc(var(--sal) + 16px)}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:640px;margin:0 auto}
+.top h1{margin:0;font-size:24px;font-weight:900;letter-spacing:1px;display:flex;align-items:center;gap:6px}
+.top h1 .deco{font-size:20px;display:inline-flex;gap:2px}
+.top .sub{font-size:14px;font-weight:700;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 10px}
+.trail{display:block;width:100%;height:12px;margin-top:6px}
+main{padding:0 calc(var(--sar) + 12px) calc(var(--navh) + var(--sab) + 30px) calc(var(--sal) + 12px);max-width:640px;margin:0 auto}
 .tab{display:none}.tab.active{display:block}
-.card{background:var(--card);border-radius:18px;padding:14px;margin:10px 0;box-shadow:var(--shadow)}
-.card h2{font-size:17px;margin:0 0 10px}
-.lbl{font-size:13px;color:var(--muted);margin:10px 0 6px;font-weight:600}
+.card{background:var(--card);border:var(--bd);border-radius:20px;padding:14px;margin:14px 0;box-shadow:4px 4px 0 var(--ink)}
+.card h2{font-size:18px;margin:0 0 10px;font-weight:900}
+.lbl{font-size:14px;font-weight:800;margin:12px 0 6px}
+.muted{color:var(--muted)}.small{font-size:14px}
 .row{display:flex;gap:8px;align-items:center}
-.row>*{flex:1}
 .grow{flex:1}
-.datebar{display:flex;gap:6px;align-items:center}
-.datebar input{flex:1;text-align:center;font-weight:700}
-.datebar button{flex:0 0 auto;min-width:46px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;max-height:168px;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.chip{background:var(--chip);border-radius:999px;padding:0 14px;min-height:40px;font-weight:600;font-size:15px;white-space:nowrap}
-.chip.on{background:var(--accent);color:var(--accent-text)}
-.chip small{opacity:.6;font-weight:500;margin-left:4px}
-.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;gap:3px}
-.seg button{flex:1;background:transparent;min-height:40px;font-size:15px}
-.seg button.on{background:var(--card);color:var(--accent);box-shadow:var(--shadow)}
-.stepper{display:flex;align-items:stretch;gap:6px}
-.stepper button{flex:0 0 52px;font-size:24px;padding:0}
-.stepper input{flex:1;text-align:center;font-size:22px;font-weight:700;min-height:52px}
-.bwbtn{flex:0 0 64px!important;font-size:16px!important}
-.bwbtn.on{background:var(--accent);color:var(--accent-text)}
+
+.datebar{display:flex;gap:6px;align-items:center;padding:10px}
+.datebar input{flex:1;text-align:center;font-weight:800;min-width:0}
+.datebar button{flex:0 0 auto;min-width:48px;padding:0 12px}
+
+.seg{display:flex;gap:8px}
+.seg button{flex:1;font-size:17px}
+.seg button.on{background:var(--pink)}
+.seg button.on.c{background:var(--blue)}
+#modeSeg{margin:14px 0}
+#modeSeg button{min-height:54px;font-size:18px}
+
+.timecard{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--blue-soft)}
+.timecard .tt{flex:1;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+.timecard .tt small{display:block;font-weight:600;color:var(--muted);font-size:13px}
+.timecard button{flex:0 0 auto;min-height:42px;padding:0 12px;font-size:15px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;max-height:178px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 4px 6px 2px}
+.chip{min-height:42px;padding:0 14px;font-size:16px;font-weight:800;white-space:nowrap;box-shadow:2px 2px 0 var(--ink)}
+.chip.on{background:var(--pink)}
+.chip.c.on{background:var(--blue)}
+.chip small{font-weight:600;margin-left:4px;color:var(--muted)}
+
+.curex{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.curex b{font-size:24px;font-weight:900}
+.hint{font-size:14px;font-weight:700;color:var(--muted)}
+.stepper{display:flex;align-items:stretch;gap:8px}
+.stepper button{flex:0 0 56px;font-size:26px;padding:0;min-height:58px}
+.stepper input{flex:1;min-width:0;text-align:center;font-size:28px;font-weight:900;min-height:58px;padding:0 4px;font-variant-numeric:tabular-nums}
+.bwbtn{flex:0 0 66px!important;font-size:17px!important}
+.bwbtn.on{background:var(--green)}
 .fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-.fieldgrid .full{grid-column:1/-1}
 .fieldgrid>div{min-width:0}
-.fieldgrid .stepper button{flex:0 0 40px;font-size:22px}
-.stepper input{min-width:0}
-.fieldgrid .stepper input{padding:0 4px}
-.rests{display:flex;gap:6px;flex-wrap:wrap}
-.rests .chip{flex:1;min-width:58px}
-.rests input{flex:1.3;min-width:80px;min-height:40px;text-align:center;border-radius:999px;padding:6px 8px}
-.btn-primary{background:var(--accent);color:var(--accent-text)}
-.btn-danger{background:var(--danger-soft);color:var(--danger)}
-.btn-big{width:100%;min-height:54px;font-size:18px;margin-top:10px}
-.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.btns>button{flex:1;min-width:120px}
-.check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:var(--muted)}
-.check input{width:22px;height:22px;min-height:0;padding:0;-webkit-appearance:checkbox;appearance:auto;accent-color:var(--accent)}
-.curex{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.curex b{font-size:20px}
-.curex .seg button{white-space:nowrap;padding:0 10px}
-.empty{color:var(--muted);text-align:center;padding:22px 10px}
-.entry{border-top:1px solid var(--line);padding:12px 0}
-.entry:first-of-type{border-top:0}
-.entry-h{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.entry-h .nm{font-weight:700;font-size:17px;background:none;padding:0;min-height:36px;text-align:left}
-.badge{font-size:12px;background:var(--chip);color:var(--muted);border-radius:6px;padding:2px 6px;margin-left:6px;font-weight:600}
+.btn-go{display:block;width:100%;min-height:68px;margin-top:16px;font-size:24px;font-weight:900;background:var(--pink);border-width:2.5px;box-shadow:4px 4px 0 var(--ink)}
+.btn-blue{background:var(--blue)}
+.btn-finish{display:block;width:100%;min-height:60px;margin:6px 0 14px;font-size:20px;font-weight:900;background:var(--green);border-width:2.5px;box-shadow:4px 4px 0 var(--ink)}
+.btn-primary{background:var(--pink)}
+.btn-danger{background:#fff;color:var(--danger);border-color:var(--danger);box-shadow:3px 3px 0 var(--danger)}
+.btn-big{width:100%;min-height:54px;font-size:17px;margin-top:10px}
+.btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btns>button{flex:1;min-width:130px}
+
+.empty{color:var(--muted);text-align:center;padding:22px 10px;font-weight:700}
+.empty svg{font-size:26px;margin:0 2px}
+.entry{border-top:2px dashed var(--line);padding:12px 0}
+.entry:first-of-type{border-top:0;padding-top:4px}
+.entry-h{display:flex;align-items:center;gap:6px}
+.entry-h .nm{font-weight:900;font-size:18px;background:none;border:0;box-shadow:none;padding:0;min-height:36px;text-align:left}
+.badge{font-size:12px;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:1px 8px;background:var(--blue)}
+.badge.s{background:var(--pink-soft)}
 .sets{list-style:none;margin:6px 0 0;padding:0}
-.sets li{display:flex;align-items:center;gap:8px;padding:4px 0;font-variant-numeric:tabular-nums}
-.sets .no{color:var(--muted);font-size:13px;min-width:44px;white-space:nowrap;flex:0 0 auto}
-.sets .val{flex:1;font-size:17px;font-weight:600}
-.sets .rest{color:var(--muted);font-size:13px;font-weight:500;margin-left:6px}
-.ibtn{min-height:38px;min-width:42px;padding:0 10px;font-size:15px;background:var(--chip)}
+.sets li{display:flex;align-items:center;gap:8px;padding:5px 0;font-variant-numeric:tabular-nums}
+.sets .no{color:var(--muted);font-size:13px;font-weight:700;min-width:48px;white-space:nowrap}
+.sets .val{flex:1;font-size:19px;font-weight:900}
+.sets .tm{color:var(--muted);font-size:13px;font-weight:600}
+.sets .rest{color:var(--muted);font-size:13px;font-weight:600;margin-left:6px}
+.ibtn{min-height:40px;min-width:44px;padding:0 10px;font-size:15px;box-shadow:2px 2px 0 var(--ink)}
 .ibtn.del{color:var(--danger)}
+.grp{font-size:18px;font-weight:800;margin-top:4px;word-break:break-word;font-variant-numeric:tabular-nums}
 .note{color:var(--muted);font-size:15px;margin-top:4px;white-space:pre-wrap;word-break:break-word}
-.sub-total{font-size:13px;color:var(--muted);margin-top:4px}
-.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
-.stat{background:var(--bg);border-radius:14px;padding:10px 6px;text-align:center}
-.stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
-.stat span{font-size:12px;color:var(--muted)}
-.muted{color:var(--muted)}.small{font-size:13px}
-.sumtitle{font-size:18px;font-weight:800;margin:0 0 4px}
+.sub-total{font-size:14px;color:var(--muted);font-weight:700;margin-top:4px}
+
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 10px}
+.stat{border:2px solid var(--ink);border-radius:16px;padding:10px 4px;text-align:center;background:var(--pink-soft)}
+.stat:nth-child(2){background:var(--blue-soft)}
+.stat:nth-child(3){background:var(--green-soft)}
+.stat b{display:block;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;font-weight:700;color:var(--muted)}
+.sumtitle{font-size:20px;font-weight:900;margin:0 0 4px}
+.timeline{display:inline-block;font-weight:800;font-size:16px;background:var(--blue-soft);border:2px solid var(--ink);border-radius:999px;padding:3px 12px;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+
 .cal-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.cal-h b{font-size:18px}
-.cal-h button{min-width:48px}
-.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center}
-.calgrid .wd{font-size:12px;color:var(--muted);padding:4px 0}
-.cday{position:relative;aspect-ratio:1/1;min-height:40px;padding:0;border-radius:12px;background:transparent;font-weight:600;font-size:16px}
+.cal-h b{font-size:19px;font-weight:900}
+.cal-h button{min-width:50px}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px;text-align:center}
+.calgrid .wd{font-size:13px;font-weight:800;color:var(--muted);padding:4px 0}
+.cday{position:relative;aspect-ratio:1/1;min-height:40px;padding:0;border-radius:12px;border:2px solid transparent;box-shadow:none;background:transparent;font-weight:800;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.cday:active{transform:none;box-shadow:none}
 .cday.out{visibility:hidden}
-.cday.today{color:var(--accent)}
-.cday.has{background:var(--accent-soft)}
-.cday.has::after{content:"";position:absolute;left:50%;bottom:6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--accent)}
-.cday.sel{background:var(--accent);color:var(--accent-text)}
-.cday.sel::after{background:var(--accent-text)}
+.cday.today{border-color:var(--blue)}
+.cday.has{background:var(--pink-soft);border-color:var(--ink)}
+.cday.has.conly{background:var(--blue-soft)}
+.cday.sel{background:var(--pink);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.cday .mk{font-size:11px;letter-spacing:1px;height:12px}
+.mk .s{color:#e0306f}.mk .c{color:#0a8fc4}
+.cday.sel .mk .s,.cday.sel .mk .c{color:var(--ink)}
+.legend{margin-top:8px;font-size:13px;font-weight:700;color:var(--muted)}
+.legend .s{color:#e0306f}.legend .c{color:#0a8fc4}
 .hist{list-style:none;padding:0;margin:8px 0 0}
-.hist li{border-top:1px solid var(--line);padding:8px 0}
-.hist li button{background:none;padding:0;min-height:30px;color:var(--accent);font-weight:700}
+.hist li{border-top:2px dashed var(--line);padding:8px 0}
+.hist li button{background:none;border:0;box-shadow:none;padding:0;min-height:30px;color:#c81e6a;font-weight:900}
 .exlist{list-style:none;padding:0;margin:8px 0 0}
-.exlist li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0}
-.exlist li span{flex:1}
-.banner{margin:8px calc(var(--sar) + 12px) 0 calc(var(--sal) + 12px);background:#fff4d6;color:#7a4b00;border-radius:12px;padding:10px 12px;font-size:14px}
-nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--nav);
-  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
-  border-top:1px solid var(--line);display:flex;
-  padding:0 var(--sar) var(--sab) var(--sal)}
-nav.bottom button{flex:1;background:none;border-radius:0;min-height:var(--navh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:12px;font-weight:600}
+.exlist li{display:flex;align-items:center;gap:8px;border-top:2px dashed var(--line);padding:7px 0}
+.exlist li span{flex:1;font-weight:700}
+.banner{margin:8px calc(var(--sar) + 12px) 0 calc(var(--sal) + 12px);background:#FFF0B3;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;font-size:14px;font-weight:600}
+
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:var(--bd);display:flex;gap:4px;
+  padding:6px calc(var(--sar) + 6px) calc(var(--sab) + 6px) calc(var(--sal) + 6px)}
+nav.bottom button{flex:1;border:2px solid transparent;box-shadow:none;border-radius:16px;min-height:calc(var(--navh) - 12px);padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:800;color:var(--muted);background:none}
+nav.bottom button:active{transform:none}
 nav.bottom button i{font-style:normal;font-size:21px;line-height:1}
-nav.bottom button.on{color:var(--accent)}
-#timerBar{position:fixed;z-index:40;left:calc(var(--sal) + 10px);right:calc(var(--sar) + 10px);bottom:calc(var(--navh) + var(--sab) + 10px);
-  max-width:620px;margin:0 auto;background:#15171c;color:#fff;border-radius:18px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,.3);overflow:hidden}
-#timerBar .tprog{position:absolute;left:0;bottom:0;height:4px;background:var(--accent);width:0}
-#timerBar .ttime{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;min-width:92px}
-#timerBar .tlbl{flex:1;font-size:13px;opacity:.8}
-#timerBar .trow{flex:1 1 auto;display:flex;align-items:center;gap:10px;min-width:0}
-#timerBar .tbtns{display:flex;gap:8px;flex:0 0 auto}
-#timerBar.two{flex-wrap:wrap}
-#timerBar.two .tbtns{flex:1 0 100%}
-#timerBar.two .tbtns button{flex:1;padding:0 6px;white-space:nowrap}
-@media (max-width:360px){#timerBar.two .tbtns button{font-size:14px;padding:0 2px}}
-#timerBar.ph-work .tprog{background:#22c55e}
-#timerBar.ph-rest .tprog{background:#38bdf8}
-#timerBar.ph-work .tlbl{opacity:1;color:#86efac;font-weight:700}
-#timerBar.ph-rest .tlbl{opacity:1;color:#7dd3fc;font-weight:700}
-#timerBar.done .tlbl{color:#fff}
-.tc-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.tc-h h2{margin:0}
-.tc-h .seg{flex:1 1 220px}
-.tval{color:var(--accent);font-variant-numeric:tabular-nums}
-.mmss{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:15px;color:var(--muted)}
-.mmss input{flex:1;min-width:0;text-align:center;min-height:40px;border-radius:999px;padding:6px 8px}
-.pending{margin-top:10px;background:var(--accent-soft);border-radius:12px;padding:10px 12px;font-size:15px}
-#timerBar button{background:rgba(255,255,255,.14);color:#fff;min-height:42px;padding:0 12px}
-#timerBar.done{background:var(--accent);animation:pulse .6s ease-in-out 6 alternate}
-#timerBar.done button{background:rgba(0,0,0,.2)}
-@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.03)}}
-#flash{position:fixed;inset:0;z-index:60;pointer-events:none;background:var(--accent);opacity:0}
-#flash.go{animation:flash 2.4s ease-out}
-@keyframes flash{0%,20%,40%,60%{opacity:.75}10%,30%,50%{opacity:.1}100%{opacity:0}}
-#toast{position:fixed;z-index:70;left:50%;top:calc(var(--sat) + 12px);transform:translate(-50%,-20px);background:#15171c;color:#fff;
-  padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;transition:all .25s;pointer-events:none;max-width:90vw;text-align:center}
+nav.bottom button.on{color:var(--ink);background:var(--c);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+
+#toast{position:fixed;z-index:70;left:50%;top:calc(var(--sat) + 12px);transform:translate(-50%,-20px);background:var(--ink);color:#fff;
+  padding:10px 18px;border-radius:999px;font-size:15px;font-weight:700;opacity:0;transition:all .25s;pointer-events:none;max-width:90vw;text-align:center;box-shadow:3px 3px 0 var(--pink)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-#modal{cursor:pointer;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
-#modal .sheet{cursor:auto;background:var(--card);width:100%;max-width:640px;border-radius:20px 20px 0 0;
+#modal{cursor:pointer;position:fixed;inset:0;z-index:50;background:rgba(30,27,46,.5);display:flex;align-items:flex-end;justify-content:center}
+#modal .sheet{cursor:auto;background:#fff;width:100%;max-width:640px;border:var(--bd);border-bottom:0;border-radius:22px 22px 0 0;
   padding:16px calc(var(--sar) + 16px) calc(var(--sab) + 16px) calc(var(--sal) + 16px);max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
-#modal h3{margin:0 0 8px;font-size:18px}
-@media (min-width:700px){#modal{align-items:center}#modal .sheet{border-radius:20px}}
+#modal h3{margin:0 0 8px;font-size:19px;font-weight:900}
+.check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:16px;font-weight:700}
+.check input{width:24px;height:24px;min-height:0;padding:0;-webkit-appearance:checkbox;appearance:auto;accent-color:var(--pink)}
+@media (min-width:700px){#modal{align-items:center}#modal .sheet{border-radius:22px;border-bottom:var(--bd)}}
+@media (max-width:360px){.stepper button{flex-basis:48px}.btn-go{font-size:21px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#FF5C93" stroke="#1E1B2E" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#3CC8FF" stroke="#1E1B2E" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2L4 13.5h6.5L9 22l10-12h-6.6z" fill="#5CE65C" stroke="#1E1B2E" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
 <header class="top">
-  <h1>訓練<span>紀錄</span></h1>
-  <div class="sub" id="hdrSub"></div>
+  <div class="bar">
+    <h1><span class="deco"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-bolt"/></svg></span>訓練紀錄</h1>
+    <div class="sub" id="hdrSub"></div>
+  </div>
+  <svg class="trail" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 3 Q 37 0 75 3 T 150 3 T 225 3 T 300 3" fill="none" stroke="#FF5C93" stroke-width="2.5"/>
+    <path d="M0 6.5 Q 37 3.5 75 6.5 T 150 6.5 T 225 6.5 T 300 6.5" fill="none" stroke="#3CC8FF" stroke-width="2.5"/>
+    <path d="M0 10 Q 37 7 75 10 T 150 10 T 225 10 T 300 10" fill="none" stroke="#5CE65C" stroke-width="2.5"/>
+  </svg>
 </header>
 <div id="storeBanner" class="banner hidden"></div>
 
@@ -199,131 +199,63 @@ nav.bottom button.on{color:var(--accent)}
     <button data-act="today">今天</button>
   </div>
 
+  <div class="seg" id="modeSeg">
+    <button data-act="mode" data-v="strength">💪 重訓</button>
+    <button data-act="mode" data-v="cardio" class="c">🏃 有氧日</button>
+  </div>
+
+  <div class="card timecard" id="timeCard">
+    <div class="tt" id="timeTxt"></div>
+    <button data-act="editTimes">✎ 調整</button>
+  </div>
+
   <div class="card">
-    <div class="lbl" style="margin-top:0">選擇動作</div>
-    <input type="text" id="exSearch" placeholder="搜尋或輸入新動作名稱…" autocomplete="off" autocorrect="off" enterkeyhint="done">
-    <div id="exNew" class="hidden" style="margin-top:10px">
-      <div class="seg" id="newTypeSeg">
-        <button data-act="newType" data-v="strength" class="on">重訓</button>
-        <button data-act="newType" data-v="cardio">有氧 / 筆記</button>
-      </div>
-      <button class="btn-primary btn-big" data-act="addEx" id="addExBtn">新增動作</button>
-    </div>
+    <div class="lbl" style="margin-top:0" id="pickLbl">選擇動作</div>
+    <input type="text" id="exSearch" placeholder="搜尋或輸入新名稱…" autocomplete="off" autocorrect="off" enterkeyhint="done">
+    <button class="btn-primary btn-big hidden" data-act="addEx" id="addExBtn"></button>
     <div class="chips" id="exChips"></div>
   </div>
 
-  <div class="card hidden" id="entryForm">
-    <div class="curex">
-      <b id="curExName"></b>
-      <div class="seg" style="flex:0 0 auto">
-        <button data-act="setType" data-v="strength" id="typeS">重訓</button>
-        <button data-act="setType" data-v="cardio" id="typeC">有氧/筆記</button>
-      </div>
+  <div class="card hidden" id="formStrength">
+    <div class="curex"><b id="curExName"></b><span class="hint" id="lastHint"></span></div>
+    <div class="lbl">重量（kg）</div>
+    <div class="stepper">
+      <button data-act="step" data-f="fW" data-d="-2.5" aria-label="減重量">−</button>
+      <input type="text" id="fW" inputmode="decimal" autocomplete="off" placeholder="kg" enterkeyhint="next">
+      <button data-act="step" data-f="fW" data-d="2.5" aria-label="加重量">＋</button>
+      <button class="bwbtn" data-act="toggleBW" id="bwBtn">BW</button>
     </div>
-
-    <div id="formStrength">
-      <div class="lbl">重量（kg）</div>
-      <div class="stepper">
-        <button data-act="step" data-f="fW" data-d="-2.5" aria-label="減重量">−</button>
-        <input type="text" id="fW" inputmode="decimal" autocomplete="off" placeholder="例 62.5" enterkeyhint="next">
-        <button data-act="step" data-f="fW" data-d="2.5" aria-label="加重量">＋</button>
-        <button class="bwbtn" data-act="toggleBW" id="bwBtn">BW</button>
-      </div>
-      <div class="fieldgrid">
-        <div>
-          <div class="lbl">次數</div>
-          <div class="stepper">
-            <button data-act="step" data-f="fReps" data-d="-1" aria-label="減次數">−</button>
-            <input type="text" id="fReps" inputmode="numeric" autocomplete="off" placeholder="次">
-            <button data-act="step" data-f="fReps" data-d="1" aria-label="加次數">＋</button>
-          </div>
-        </div>
-        <div>
-          <div class="lbl">組數</div>
-          <div class="stepper">
-            <button data-act="step" data-f="fSets" data-d="-1" aria-label="減組數">−</button>
-            <input type="text" id="fSets" inputmode="numeric" autocomplete="off" value="1">
-            <button data-act="step" data-f="fSets" data-d="1" aria-label="加組數">＋</button>
-          </div>
-        </div>
-      </div>
-      <div class="lbl">組休（秒）</div>
-      <div class="rests" id="restChips">
-        <button class="chip" data-act="rest" data-v="60">60</button>
-        <button class="chip" data-act="rest" data-v="90">90</button>
-        <button class="chip" data-act="rest" data-v="120">120</button>
-        <button class="chip" data-act="rest" data-v="180">180</button>
-        <input type="text" id="fRest" inputmode="numeric" autocomplete="off" placeholder="自訂">
-      </div>
-      <div class="lbl">速記（選填）：100*4*4 = 100kg×4下×4組、BW*10</div>
-      <input type="text" id="fQuick" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="重量*次數*組數" enterkeyhint="done">
-      <button class="btn-primary btn-big" data-act="addSet">＋ 新增組</button>
-      <div class="btns">
-        <button data-act="copyLast">⧉ 複製上一組</button>
-        <button data-act="startTimer">⏱ 開始組休</button>
-      </div>
-      <label class="check"><input type="checkbox" id="autoTimer"> 新增組後自動開始組休倒數</label>
+    <div class="lbl">次數</div>
+    <div class="stepper">
+      <button data-act="step" data-f="fReps" data-d="-1" aria-label="減次數">−</button>
+      <input type="text" id="fReps" inputmode="numeric" autocomplete="off" placeholder="次" enterkeyhint="done">
+      <button data-act="step" data-f="fReps" data-d="1" aria-label="加次數">＋</button>
     </div>
-
-    <div id="formCardio" class="hidden">
-      <div class="lbl">時間（分鐘，選填）</div>
-      <div class="stepper">
-        <button data-act="step" data-f="fMin" data-d="-5" aria-label="減分鐘">−</button>
-        <input type="text" id="fMin" inputmode="numeric" autocomplete="off" placeholder="分鐘">
-        <button data-act="step" data-f="fMin" data-d="5" aria-label="加分鐘">＋</button>
-      </div>
-      <div class="lbl">筆記（選填）</div>
-      <textarea id="fNote" placeholder="例：心率 145、配速 6'30&quot;、感覺輕鬆"></textarea>
-      <button class="btn-primary btn-big" data-act="addCardio">＋ 新增紀錄</button>
-    </div>
+    <button class="btn-go" data-act="addSet">完成這組 ✓</button>
   </div>
 
-  <div class="card" id="timerCard">
-    <div class="tc-h">
-      <h2>⏱ 計時器</h2>
-      <div class="seg" id="tModeSeg">
-        <button data-act="tMode" data-v="simple">單純組休</button>
-        <button data-act="tMode" data-v="two">訓練＋組休</button>
-      </div>
+  <div class="card hidden" id="formCardio">
+    <div class="curex"><b id="curCardioName"></b><span class="hint">手動輸入時間</span></div>
+    <div class="lbl">時間（分鐘）</div>
+    <div class="stepper">
+      <button data-act="step" data-f="fMin" data-d="-5" aria-label="減分鐘">−</button>
+      <input type="text" id="fMin" inputmode="numeric" autocomplete="off" placeholder="分鐘">
+      <button data-act="step" data-f="fMin" data-d="5" aria-label="加分鐘">＋</button>
     </div>
-    <div id="tSimpleInfo" class="small muted" style="margin-top:8px">選好動作後，在「組休（秒）」選秒數，按「⏱ 開始組休」。</div>
-    <div id="tTwoBox" class="hidden">
-      <div class="lbl">① 訓練倒數 <b class="tval" id="tWorkVal">2:00</b></div>
-      <div class="rests" id="workChips">
-        <button class="chip" data-act="tWork" data-v="30">30秒</button>
-        <button class="chip" data-act="tWork" data-v="60">60秒</button>
-        <button class="chip" data-act="tWork" data-v="90">90秒</button>
-        <button class="chip" data-act="tWork" data-v="120">2分</button>
-        <button class="chip" data-act="tWork" data-v="180">3分</button>
-      </div>
-      <div class="mmss">自訂 <input type="text" id="tWorkM" inputmode="numeric" autocomplete="off" placeholder="分" aria-label="訓練分鐘"> 分 <input type="text" id="tWorkS" inputmode="numeric" autocomplete="off" placeholder="秒" aria-label="訓練秒數"> 秒</div>
-      <div class="lbl">② 組間休息 <b class="tval" id="tRestVal">1:00</b></div>
-      <div class="rests" id="rest2Chips">
-        <button class="chip" data-act="tRest" data-v="30">30</button>
-        <button class="chip" data-act="tRest" data-v="60">60</button>
-        <button class="chip" data-act="tRest" data-v="90">90</button>
-        <button class="chip" data-act="tRest" data-v="120">120</button>
-        <button class="chip" data-act="tRest" data-v="180">180</button>
-      </div>
-      <div class="mmss">自訂 <input type="text" id="tRestM" inputmode="numeric" autocomplete="off" placeholder="分" aria-label="休息分鐘"> 分 <input type="text" id="tRestS" inputmode="numeric" autocomplete="off" placeholder="秒" aria-label="休息秒數"> 秒</div>
-      <label class="check"><input type="checkbox" id="tAutoNext"> 休息完自動開始下一組</label>
-      <div class="small muted" id="tTarget" style="margin-top:8px"></div>
-      <div class="pending hidden" id="tPending">
-        <div id="tPendingTxt"></div>
-        <div class="btns">
-          <button class="btn-primary" data-act="tBackfill" id="tBackfillBtn">補記到目前動作</button>
-          <button data-act="tPendingClear">不補記</button>
-        </div>
-      </div>
-      <button class="btn-primary btn-big" data-act="twoStart">▶ 開始這組倒數</button>
+    <div class="fieldgrid">
+      <div><div class="lbl">開始（選填）</div><input type="time" id="fCStart"></div>
+      <div><div class="lbl">結束（選填）</div><input type="time" id="fCEnd"></div>
     </div>
+    <div class="lbl">筆記（選填）</div>
+    <textarea id="fNote" placeholder="例：心率 145、配速 6'30&quot;、感覺輕鬆"></textarea>
+    <button class="btn-go btn-blue" data-act="addCardio">記錄有氧 ✓</button>
   </div>
 
   <div class="card">
     <h2 id="logDayTitle">今日紀錄</h2>
     <div id="logEntries"></div>
   </div>
-  <button class="btn-primary btn-big" data-act="finish">✓ 完成訓練，查看總覽</button>
+  <button class="btn-finish" data-act="finish">🏁 完成今日訓練</button>
 </section>
 
 <!-- ============ 總覽 ============ -->
@@ -335,8 +267,9 @@ nav.bottom button.on{color:var(--accent)}
     <button data-act="today">今天</button>
   </div>
   <div class="card" id="sumBody"></div>
+  <button class="btn-go" data-act="copySum">⧉ 複製今日總覽</button>
   <div class="btns">
-    <button class="btn-primary" data-act="copySum">⧉ 複製今日總覽</button>
+    <button data-act="editTimes">🕒 調整時間</button>
     <button data-act="editDay">✎ 編輯 / 新增</button>
   </div>
 </section>
@@ -350,6 +283,7 @@ nav.bottom button.on{color:var(--accent)}
       <button data-act="calNext" aria-label="下個月">›</button>
     </div>
     <div class="calgrid" id="calGrid"></div>
+    <div class="legend"><span class="s">♥</span> 重訓日　<span class="c">★</span> 有氧日</div>
   </div>
   <div class="card">
     <h2 id="calStatTitle">本月統計</h2>
@@ -359,7 +293,7 @@ nav.bottom button.on{color:var(--accent)}
   <div class="card">
     <div id="calDay"></div>
     <div class="btns">
-      <button data-act="editDay">✎ 編輯 / 新增此日</button>
+      <button data-act="editDay">✎ 編輯此日</button>
       <button data-act="copySum">⧉ 複製此日</button>
     </div>
   </div>
@@ -384,21 +318,13 @@ nav.bottom button.on{color:var(--accent)}
     <input type="file" id="importInput" class="hidden">
   </div>
   <div class="card">
-    <h2>外觀</h2>
-    <div class="seg" id="themeSeg">
-      <button data-act="theme" data-v="auto">跟隨系統</button>
-      <button data-act="theme" data-v="light">淺色</button>
-      <button data-act="theme" data-v="dark">深色</button>
-    </div>
-  </div>
-  <div class="card">
     <h2>動作庫</h2>
     <div class="row">
       <input type="text" id="newExName" placeholder="新增動作名稱" autocomplete="off">
       <button style="flex:0 0 auto" class="btn-primary" data-act="addExSet">新增</button>
     </div>
     <ul class="exlist" id="exList"></ul>
-    <div class="small muted">刪除動作只會從快速選單移除，不會刪除歷史紀錄。點類型可切換「重訓」與「有氧/筆記」。</div>
+    <div class="small muted">刪除動作只會從快速選單移除，不會刪除歷史紀錄。點類型可切換「重訓」與「有氧」。</div>
   </div>
   <div class="card">
     <h2>範例紀錄</h2>
@@ -416,23 +342,14 @@ nav.bottom button.on{color:var(--accent)}
 </section>
 </main>
 
-<div id="timerBar" class="hidden">
-  <div class="trow">
-    <div class="ttime" id="tTime">0:00</div>
-    <div class="tlbl" id="tLbl">組休中</div>
-  </div>
-  <div class="tbtns" id="tBtns"></div>
-  <div class="tprog" id="tProg"></div>
-</div>
-<div id="flash"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="modal" class="hidden"><div class="sheet" id="modalBody"></div></div>
 
 <nav class="bottom">
-  <button data-tab="log" class="on"><i>✎</i>紀錄</button>
-  <button data-tab="sum"><i>☰</i>總覽</button>
-  <button data-tab="cal"><i>▦</i>日曆</button>
-  <button data-tab="set"><i>⚙</i>設定/備份</button>
+  <button data-tab="log" class="on" style="--c:var(--pink)"><i><svg class="ic"><use href="#i-heart"/></svg></i>紀錄</button>
+  <button data-tab="sum" style="--c:var(--blue)"><i><svg class="ic"><use href="#i-star"/></svg></i>總覽</button>
+  <button data-tab="cal" style="--c:var(--green)"><i><svg class="ic"><use href="#i-bolt"/></svg></i>日曆</button>
+  <button data-tab="set" style="--c:#FFD84D"><i>⚙</i>設定/備份</button>
 </nav>
 
 <script>
@@ -454,6 +371,21 @@ function isKey(k){ return /^\d{4}-\d{2}-\d{2}$/.test(String(k)); }
 function todayKey(){ return dateKey(new Date()); }
 function addDays(k, n){ var d = parseKey(k); d.setDate(d.getDate() + n); return dateKey(d); }
 function fmtDateZh(k){ var d = parseKey(k); return d.getFullYear() + '/' + pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + '（' + WEEK_ZH[d.getDay()] + '）'; }
+function fmtMD(k){ var d = parseKey(k); return (d.getMonth() + 1) + '/' + d.getDate(); }
+
+/* ---- 時間（HH:MM，本地時間） ---- */
+function hm(d){ return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function cleanTime(v){ return (typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v)) ? v : null; }
+function toMin(t){ return +t.slice(0, 2) * 60 + +t.slice(3, 5); }
+/* 跨午夜也正確：23:30 → 00:40 = 70 分鐘 */
+function minsBetween(a, b){ return (toMin(b) - toMin(a) + 1440) % 1440; }
+/* 「19:05 – 20:18（共 73 分鐘）」；只有開始 → 「19:05 開始」；都沒有 → '' */
+function timeRange(start, end){
+  if (start && end) return start + ' – ' + end + '（共 ' + minsBetween(start, end) + ' 分鐘）';
+  if (start) return start + ' 開始';
+  if (end) return end + ' 結束';
+  return '';
+}
 
 function esc(s){
   return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
@@ -474,21 +406,6 @@ function int(s){
 function fmtNum(n){ return String(Math.round(n * 100) / 100); }
 function fmtKg(v){ return (Math.round(v * 10) / 10).toLocaleString('en-US'); }
 
-/* 速記解析：100*4*4、100x4、BW*10*3、8（只有重量） */
-function parseQuick(s){
-  s = String(s == null ? '' : s).trim().replace(/公斤|kg|組|下|次|reps?/gi, '').trim();
-  if (!s) return null;
-  var parts = s.split(/\s*[*xX×✕]\s*/);
-  if (parts.length > 3) return null;
-  var p0 = parts[0].trim(), w = null, bw = false, reps = null, sets = 1;
-  if (/^(bw|自體|自重)$/i.test(p0)) bw = true;
-  else { w = num(p0); if (w === null) return null; }
-  if (parts.length >= 2){ reps = int(parts[1]); if (reps === null) return null; }
-  if (parts.length === 3){ sets = int(parts[2]); if (!sets) return null; }
-  if (bw && reps === null) return null;
-  return { w: w, bw: bw, reps: reps, sets: sets };
-}
-
 function rowVolume(r){
   return (!r.bw && r.w != null && r.reps != null) ? r.w * r.reps * (r.sets || 1) : 0;
 }
@@ -499,7 +416,17 @@ function rowText(r){
   if ((r.sets || 1) > 1) t += '×' + r.sets + '組';
   return t || '—';
 }
-/* 若整個動作的組休都一樣，回傳該秒數；否則回傳 null */
+/* 顯示用：相鄰且重量×次數相同的組合併成 ×N組（不改動資料，每組仍可單獨編輯） */
+function groupRows(rows){
+  var out = [];
+  (rows || []).forEach(function(r){
+    var last = out[out.length - 1];
+    if (last && !!last.bw === !!r.bw && last.w === r.w && last.reps === r.reps) last.sets += (r.sets || 1);
+    else out.push({ w: r.w, bw: !!r.bw, reps: r.reps, sets: r.sets || 1 });
+  });
+  return out;
+}
+/* 舊資料：若整個動作的組休都一樣，回傳該秒數；否則回傳 null（新紀錄不再記組休） */
 function uniformRest(e){
   var rests = (e.rows || []).map(function(r){ return r.rest; });
   if (!rests.length || rests[0] == null) return null;
@@ -525,19 +452,22 @@ function dayStats(day){
   });
   return s;
 }
+function cardioText(e){
+  var t = [];
+  if (e.minutes) t.push(e.minutes + ' 分鐘');
+  if (e.start || e.end) t.push(e.start && e.end ? e.start + '–' + e.end : timeRange(e.start, e.end));
+  return t.join('｜');
+}
 function entryLines(e){
   if (e.type === 'cardio'){
     var t = [];
-    if (e.minutes) t.push(e.minutes + ' 分鐘');
+    var c = cardioText(e);
+    if (c) t.push(c);
     if (e.note) t.push(e.note);
     return t.length ? t : ['已完成'];
   }
-  var ur = uniformRest(e);
-  var sets = (e.rows || []).map(function(r){
-    return rowText(r) + (ur == null && r.rest != null ? '（休' + r.rest + '秒）' : '');
-  });
-  var lines = [sets.join('、') || '（尚無組數）'];
-  var st = entryStats(e), meta = '共 ' + st.sets + ' 組';
+  var lines = [groupRows(e.rows).map(rowText).join('、') || '（尚無組數）'];
+  var st = entryStats(e), ur = uniformRest(e), meta = '共 ' + st.sets + ' 組';
   if (st.volume) meta += '｜' + fmtKg(st.volume) + ' kg';
   if (ur != null) meta += '｜組休 ' + ur + ' 秒';
   lines.push(meta);
@@ -545,17 +475,22 @@ function entryLines(e){
   return lines;
 }
 function daySummaryText(k, day){
-  var out = [fmtDateZh(k) + ' 訓練總覽', '━━━━━━━━━━'];
+  var out = [fmtDateZh(k) + ' 訓練總覽'];
+  var tr = day ? timeRange(day.start, day.end) : '';
+  if (tr) out.push('🕒 ' + tr);
+  out.push('━━━━━━━━━━');
   var entries = (day && day.entries) || [];
   if (!entries.length){ out.push('（這天沒有紀錄）'); return out.join('\n'); }
   entries.forEach(function(e){
-    out.push('▸ ' + e.name);
+    out.push('▸ ' + e.name + (e.type === 'cardio' ? '（有氧）' : ''));
     entryLines(e).forEach(function(l){ out.push('  ' + l); });
   });
   var s = dayStats(day);
   out.push('━━━━━━━━━━');
-  out.push('總組數：' + s.sets + ' 組');
-  out.push('總訓練量：' + fmtKg(s.volume) + ' kg' + (s.bwSets ? '（自體重量 ' + s.bwSets + ' 組另計）' : ''));
+  if (s.sets || !s.minutes){
+    out.push('總組數：' + s.sets + ' 組');
+    out.push('總訓練量：' + fmtKg(s.volume) + ' kg' + (s.bwSets ? '（自體重量 ' + s.bwSets + ' 組另計）' : ''));
+  }
   if (s.minutes) out.push('有氧：' + s.minutes + ' 分鐘');
   return out.join('\n');
 }
@@ -592,38 +527,12 @@ function defaultState(){
   return {
     days: {},
     exercises: DEFAULT_EXERCISES.map(function(x){ return { name: x[0], type: x[1] }; }),
-    settings: { theme: 'auto', autoTimer: true, rest: 90, timerMode: 'two', twoWork: 120, twoRest: 60, twoAutoNext: false }
+    settings: { mode: 'strength' }
   };
 }
-/* 兩段式計時的秒數：5 秒～60 分鐘的整數，否則 null */
-function cleanSec(v){ v = cleanNum(v); return (v !== null && v >= 5 && v <= 3600) ? Math.round(v) : null; }
-/* 兩段式計時：依時間戳記推進階段（訓練→休息→準備），可一次補上背景期間跨過的多個階段。
-   下一階段從上一階段的「結束時間」起算，不是從現在起算。回傳發生的事件。 */
-function advanceTwo(t, now, cfg){
-  var ev = [];
-  while (t.running && !t.paused && now >= t.end){
-    if (t.phase === 'work'){
-      ev.push({ type: 'workDone', setNo: t.setNo });
-      t.phase = 'rest'; t.total = cfg.rest; t.end += cfg.rest * 1000;
-    } else if (t.phase === 'rest'){
-      ev.push({ type: 'restDone' });
-      /* 自動開始下一組只在「當下」觸發；若是切回 App 才補算（已晚 3 秒以上），就停在準備狀態，避免人不在時亂加組數 */
-      if (cfg.autoNext && now - t.end < 3000){ t.setNo++; t.phase = 'work'; t.total = cfg.work; t.end += cfg.work * 1000; }
-      else { t.phase = 'ready'; t.running = false; }
-    } else break;
-  }
-  return ev;
-}
-/* 把 row（sets = 要加的組數）併入動作：最後一組重量×次數×組休相同就組數相加，否則新增一列 */
-function mergeSetRow(e, row){
-  var last = e.rows[e.rows.length - 1];
-  if (last && !!last.bw === !!row.bw && last.w === row.w && last.reps === row.reps && last.rest === row.rest){
-    last.sets = (last.sets || 1) + row.sets; return 'merged';
-  }
-  e.rows.push(row); return 'added';
-}
 function cleanNum(v){ return (typeof v === 'number' && isFinite(v) && v >= 0) ? v : null; }
-/* 驗證並清理匯入的資料；格式不對就丟出錯誤 */
+/* 驗證並清理資料（每次開啟與匯入都會跑）；格式不對就丟出錯誤。
+   舊版欄位（sets > 1、rest、計時器設定）照常讀取或忽略；新欄位：day.start/end、row.at、有氧 start/end */
 function normalizeState(obj){
   if (obj && obj.data && typeof obj.data === 'object') obj = obj.data;
   if (!obj || typeof obj !== 'object' || !obj.days || typeof obj.days !== 'object' || Array.isArray(obj.days))
@@ -634,16 +543,27 @@ function normalizeState(obj){
     if (!isKey(k) || !d || !Array.isArray(d.entries)) return;
     var entries = d.entries.filter(function(e){ return e && typeof e.name === 'string' && e.name.trim(); }).map(function(e){
       var type = e.type === 'cardio' ? 'cardio' : 'strength';
-      return {
+      var ne = {
         id: typeof e.id === 'string' ? e.id : uid(), name: e.name.trim().slice(0, 60), type: type,
         rows: type === 'strength' && Array.isArray(e.rows) ? e.rows.filter(Boolean).map(function(r){
           var sets = cleanNum(r.sets);
-          return { w: r.bw ? null : cleanNum(r.w), bw: !!r.bw, reps: cleanNum(r.reps), sets: sets ? Math.round(sets) : 1, rest: cleanNum(r.rest) };
+          var nr = { w: r.bw ? null : cleanNum(r.w), bw: !!r.bw, reps: cleanNum(r.reps), sets: sets ? Math.round(sets) : 1, rest: cleanNum(r.rest) };
+          if (cleanNum(r.at)) nr.at = r.at;
+          return nr;
         }) : [],
         minutes: cleanNum(e.minutes), note: typeof e.note === 'string' ? e.note.slice(0, 2000) : '', sample: !!e.sample
       };
+      if (type === 'cardio'){
+        if (cleanTime(e.start)) ne.start = e.start;
+        if (cleanTime(e.end)) ne.end = e.end;
+      }
+      return ne;
     });
-    if (entries.length) st.days[k] = { entries: entries };
+    if (!entries.length) return;
+    var nd = { entries: entries };
+    if (cleanTime(d.start)) nd.start = d.start;
+    if (cleanTime(d.end)) nd.end = d.end;
+    st.days[k] = nd;
   });
   if (Array.isArray(obj.exercises)){
     var seen = {};
@@ -652,27 +572,15 @@ function normalizeState(obj){
       seen[x.name.trim()] = 1; return true;
     }).map(function(x){ return { name: x.name.trim().slice(0, 60), type: x.type === 'cardio' ? 'cardio' : 'strength' }; });
   }
-  if (obj.settings && typeof obj.settings === 'object'){
-    var s = obj.settings;
-    if (['auto','light','dark'].indexOf(s.theme) >= 0) st.settings.theme = s.theme;
-    if (typeof s.autoTimer === 'boolean') st.settings.autoTimer = s.autoTimer;
-    if (s.rest === null || cleanNum(s.rest) !== null) st.settings.rest = s.rest;
-    if (s.timerMode === 'simple' || s.timerMode === 'two') st.settings.timerMode = s.timerMode;
-    if (cleanSec(s.twoWork) !== null) st.settings.twoWork = cleanSec(s.twoWork);
-    if (cleanSec(s.twoRest) !== null) st.settings.twoRest = cleanSec(s.twoRest);
-    if (typeof s.twoAutoNext === 'boolean') st.settings.twoAutoNext = s.twoAutoNext;
-  }
+  if (obj.settings && typeof obj.settings === 'object' && (obj.settings.mode === 'strength' || obj.settings.mode === 'cardio'))
+    st.settings.mode = obj.settings.mode;
   return st;
 }
 
 /* ================= DOM / 介面 ================= */
 var state, memoryOnly = false, storageError = '';
-var selDate, curEx = null, newType = 'strength', bwOn = false, curRest = 90;
+var selDate, curEx = null, bwOn = false;
 var calY, calM, histName = '';
-/* kind：'simple' 單純組休 / 'two' 兩段式；phase（兩段式）：'work' | 'rest' | 'ready' | '' */
-var timer = { kind: 'simple', end: 0, total: 0, iv: 0, running: false, paused: false, left: 0, phase: '', setNo: 0, counted: 0, pending: 0 };
-var RUN_KEY = STORE_KEY + '.timer';
-var actx = null;
 
 function $(id){ return document.getElementById(id); }
 
@@ -717,7 +625,7 @@ function renderBanner(){
 
 function toast(msg){
   var t = $('toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2400);
 }
 
 /* ---- 動作庫 ---- */
@@ -737,14 +645,14 @@ function lastUsedMap(){
   });
   return m;
 }
-/* 找某動作最近一次的最後一組（用來預填表單） */
+/* 找某動作最近一次（不晚於 beforeOrOn）的最後一組 → { row, k }，用來自動帶入重量/次數 */
 function lastRowOf(name, beforeOrOn){
   var keys = Object.keys(state.days).sort().reverse();
   for (var i = 0; i < keys.length; i++){
     if (beforeOrOn && keys[i] > beforeOrOn) continue;
     var es = state.days[keys[i]].entries;
     for (var j = es.length - 1; j >= 0; j--)
-      if (es[j].name === name && es[j].type === 'strength' && es[j].rows.length) return es[j].rows[es[j].rows.length - 1];
+      if (es[j].name === name && es[j].type === 'strength' && es[j].rows.length) return { row: es[j].rows[es[j].rows.length - 1], k: keys[i] };
   }
   return null;
 }
@@ -755,6 +663,28 @@ function getDay(k, create){
 function cleanupDay(k){
   if (state.days[k] && !state.days[k].entries.length) delete state.days[k];
 }
+/* 「進行中」的訓練：有開始、沒結束、最後一組在 OPEN_SESSION_HOURS 小時內（例如練到跨過午夜） */
+var OPEN_SESSION_HOURS = 4;
+function openSession(k){
+  var day = state.days[k], last = 0;
+  if (!day || !day.start || day.end) return false;
+  day.entries.forEach(function(e){ (e.rows || []).forEach(function(r){ if (r.at > last) last = r.at; }); });
+  return Date.now() - last < OPEN_SESSION_HOURS * 3600000;
+}
+/* 這天可以用「現在」的時鐘自動記時間嗎？今天，或仍在進行中的那天 */
+function isLive(k){ return k === todayKey() || openSession(k); }
+function hasStrength(day){
+  return !!day && day.entries.some(function(e){ return e.type === 'strength'; });
+}
+function hasCardio(day){
+  return !!day && day.entries.some(function(e){ return e.type === 'cardio'; });
+}
+/* 這天最早一組的時間戳記（HH:MM），沒有就回傳 null */
+function firstSetTime(day){
+  var min = null;
+  day.entries.forEach(function(e){ (e.rows || []).forEach(function(r){ if (r.at && (min === null || r.at < min)) min = r.at; }); });
+  return min === null ? null : hm(new Date(min));
+}
 
 /* ---- 共用：日期切換 ---- */
 function setDate(k){
@@ -763,97 +693,119 @@ function setDate(k){
   var d = parseKey(k); calY = d.getFullYear(); calM = d.getMonth();
   renderAll();
 }
+function setMode(m){
+  state.settings.mode = m; save();
+  var ex = curEx && findEx(curEx);
+  if (ex && ex.type !== m) curEx = null;
+}
 
 /* ---- 紀錄頁 ---- */
 function renderChips(){
-  var q = $('exSearch').value.trim().toLowerCase();
+  var mode = state.settings.mode, raw = $('exSearch').value.trim(), q = raw.toLowerCase();
   var used = lastUsedMap();
   var list = state.exercises.map(function(x, i){ return { x: x, i: i, u: used[x.name] || '' }; });
   list.sort(function(a, b){ return a.u === b.u ? a.i - b.i : (a.u < b.u ? 1 : -1); });
-  if (q) list = list.filter(function(o){ return o.x.name.toLowerCase().indexOf(q) >= 0; });
+  /* 平常只顯示目前模式的項目；搜尋時顯示全部類型 */
+  list = q ? list.filter(function(o){ return o.x.name.toLowerCase().indexOf(q) >= 0; })
+           : list.filter(function(o){ return o.x.type === mode; });
   $('exChips').innerHTML = list.map(function(o){
-    return '<button class="chip' + (o.x.name === curEx ? ' on' : '') + '" data-act="pickEx" data-i="' + o.i + '">' +
-      esc(o.x.name) + (o.x.type === 'cardio' ? '<small>有氧</small>' : '') + '</button>';
-  }).join('') || '<div class="muted small">找不到符合的動作</div>';
-  var raw = $('exSearch').value.trim();
-  var exact = raw && findEx(raw);
-  $('exNew').classList.toggle('hidden', !raw || !!exact);
-  $('addExBtn').textContent = '＋ 新增並選擇「' + raw + '」';
-  var segs = $('newTypeSeg').children;
-  for (var i = 0; i < segs.length; i++) segs[i].classList.toggle('on', segs[i].getAttribute('data-v') === newType);
+    var c = o.x.type === 'cardio';
+    return '<button class="chip' + (c ? ' c' : '') + (o.x.name === curEx ? ' on' : '') + '" data-act="pickEx" data-i="' + o.i + '">' +
+      esc(o.x.name) + (c && mode !== 'cardio' ? '<small>有氧</small>' : '') + (!c && mode === 'cardio' ? '<small>重訓</small>' : '') + '</button>';
+  }).join('') || '<div class="muted small">' + (q ? '找不到符合的項目' : '還沒有項目，輸入名稱新增') + '</div>';
+  var show = raw && !findEx(raw);
+  $('addExBtn').classList.toggle('hidden', !show);
+  $('addExBtn').textContent = '＋ 新增' + (mode === 'cardio' ? '有氧' : '動作') + '「' + raw + '」';
 }
 function pickExercise(name){
   curEx = name;
-  var ex = findEx(name) || ensureEx(name, 'strength');
-  var last = lastRowOf(name, selDate);
+  var ex = findEx(name) || ensureEx(name, state.settings.mode);
+  if (ex.type !== state.settings.mode) setMode(ex.type);
   if (ex.type === 'strength'){
+    var last = lastRowOf(name, selDate);
     if (last){
-      bwOn = !!last.bw;
-      $('fW').value = last.w != null ? fmtNum(last.w) : '';
-      $('fReps').value = last.reps != null ? last.reps : '';
+      bwOn = !!last.row.bw;
+      $('fW').value = last.row.w != null ? fmtNum(last.row.w) : '';
+      $('fReps').value = last.row.reps != null ? last.row.reps : '';
     } else { bwOn = false; $('fW').value = ''; $('fReps').value = ''; }
-    $('fSets').value = '1';
-  } else { $('fMin').value = ''; $('fNote').value = ''; }
+  } else { $('fMin').value = ''; $('fNote').value = ''; $('fCStart').value = ''; $('fCEnd').value = ''; }
   $('exSearch').value = '';
   renderLog();
-  $('entryForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $(ex.type === 'strength' ? 'formStrength' : 'formCardio').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function renderForm(){
-  var form = $('entryForm');
-  if (!curEx){ form.classList.add('hidden'); renderTimerTarget(); return; }
-  form.classList.remove('hidden');
-  var ex = findEx(curEx) || { type: 'strength' };
-  $('curExName').textContent = curEx;
-  $('typeS').classList.toggle('on', ex.type === 'strength');
-  $('typeC').classList.toggle('on', ex.type === 'cardio');
-  $('formStrength').classList.toggle('hidden', ex.type !== 'strength');
-  $('formCardio').classList.toggle('hidden', ex.type !== 'cardio');
-  $('bwBtn').classList.toggle('on', bwOn);
-  $('fW').disabled = bwOn;
-  $('fW').placeholder = bwOn ? '自體重量' : '例 62.5';
-  if (bwOn) $('fW').value = '';
-  var chips = $('restChips').querySelectorAll('.chip'), preset = false;
-  for (var i = 0; i < chips.length; i++){
-    var on = +chips[i].getAttribute('data-v') === curRest;
-    chips[i].classList.toggle('on', on); if (on) preset = true;
+  var ex = curEx ? (findEx(curEx) || { type: 'strength' }) : null;
+  var isS = !!ex && ex.type === 'strength', isC = !!ex && ex.type === 'cardio';
+  $('formStrength').classList.toggle('hidden', !isS);
+  $('formCardio').classList.toggle('hidden', !isC);
+  if (isS){
+    $('curExName').textContent = curEx;
+    var last = lastRowOf(curEx, selDate);
+    $('lastHint').textContent = last ? '上次 ' + rowText({ w: last.row.w, bw: last.row.bw, reps: last.row.reps }) + '（' + fmtMD(last.k) + '）' : '第一次做這個動作';
+    $('bwBtn').classList.toggle('on', bwOn);
+    $('fW').disabled = bwOn;
+    $('fW').placeholder = bwOn ? '自體重量' : 'kg';
+    if (bwOn) $('fW').value = '';
   }
-  if (document.activeElement !== $('fRest')) $('fRest').value = (!preset && curRest != null) ? curRest : '';
-  $('autoTimer').checked = !!state.settings.autoTimer;
-  renderTimerTarget();
+  if (isC) $('curCardioName').textContent = curEx;
+}
+function renderTimeCard(){
+  var day = state.days[selDate], isToday = isLive(selDate);
+  var show = state.settings.mode === 'strength' || (day && (day.start || day.end));
+  $('timeCard').classList.toggle('hidden', !show);
+  if (!show) return;
+  var h;
+  if (day && day.start && day.end) h = '🕒 ' + esc(timeRange(day.start, day.end)) + '<small>已完成今日訓練</small>';
+  else if (day && day.start) h = '🕒 ' + esc(day.start) + ' 開始' + (isToday ? '・已 ' + minsBetween(day.start, hm(new Date())) + ' 分鐘' : '') + '<small>做完按最下方「完成今日訓練」記錄結束時間</small>';
+  else h = '🕒 尚未開始<small>' + (isToday ? '記錄第一組時會自動記下開始時間' : '補記過去的日子：可按「調整」手動填時間') + '</small>';
+  $('timeTxt').innerHTML = h;
 }
 function entryHTML(e, i, editable){
   var st = entryStats(e), h = '<div class="entry">';
   h += '<div class="entry-h">';
   h += editable ? '<button class="nm" data-act="pickEntry" data-e="' + i + '">' + esc(e.name) + '</button>' : '<div class="nm">' + esc(e.name) + '</div>';
-  if (e.type === 'cardio') h += '<span class="badge">有氧/筆記</span>';
+  h += e.type === 'cardio' ? '<span class="badge">有氧</span>' : '';
   h += '<span class="grow"></span>';
-  if (editable) h += '<button class="ibtn" data-act="editEntry" data-e="' + i + '" aria-label="編輯動作">✎</button><button class="ibtn del" data-act="delEntry" data-e="' + i + '" aria-label="刪除動作">✕</button>';
+  if (editable) h += '<button class="ibtn" data-act="editEntry" data-e="' + i + '" aria-label="編輯">✎</button><button class="ibtn del" data-act="delEntry" data-e="' + i + '" aria-label="刪除動作">✕</button>';
   h += '</div>';
   if (e.type === 'cardio'){
-    h += '<div class="sets"><div class="val" style="font-size:17px;font-weight:600">' + (e.minutes ? e.minutes + ' 分鐘' : (e.note ? '' : '已完成')) + '</div></div>';
-  } else {
+    h += '<div class="grp">' + esc(cardioText(e) || (e.note ? '' : '已完成')) + '</div>';
+  } else if (editable){
     var ur = uniformRest(e), n = 0;
     h += '<ul class="sets">';
     e.rows.forEach(function(r, j){
       var cnt = r.sets || 1, no = cnt > 1 ? (n + 1) + '–' + (n + cnt) : String(n + 1);
       n += cnt;
       h += '<li><span class="no">第' + no + '組</span><span class="val">' + esc(rowText(r)) +
-        (ur == null && r.rest != null ? '<span class="rest">休' + r.rest + '秒</span>' : '') + '</span>';
-      if (editable) h += '<button class="ibtn" data-act="editRow" data-e="' + i + '" data-r="' + j + '" aria-label="編輯">✎</button><button class="ibtn del" data-act="delRow" data-e="' + i + '" data-r="' + j + '" aria-label="刪除">✕</button>';
-      h += '</li>';
+        (ur == null && r.rest != null ? '<span class="rest">休' + r.rest + '秒</span>' : '') + '</span>' +
+        (r.at ? '<span class="tm">' + hm(new Date(r.at)) + '</span>' : '') +
+        '<button class="ibtn" data-act="editRow" data-e="' + i + '" data-r="' + j + '" aria-label="編輯這組">✎</button>' +
+        '<button class="ibtn del" data-act="delRow" data-e="' + i + '" data-r="' + j + '" aria-label="刪除這組">✕</button></li>';
     });
     if (!e.rows.length) h += '<li class="muted small">尚無組數</li>';
     h += '</ul>';
+  } else {
+    h += '<div class="grp">' + esc(groupRows(e.rows).map(rowText).join('、') || '（尚無組數）') + '</div>';
+  }
+  if (e.type === 'strength'){
+    var ur2 = uniformRest(e);
     h += '<div class="sub-total">共 ' + st.sets + ' 組' + (st.volume ? '｜' + fmtKg(st.volume) + ' kg' : '') +
-      (st.bwSets ? '｜自體重量 ' + st.bwSets + ' 組' : '') + (ur != null ? '｜組休 ' + ur + ' 秒' : '') + '</div>';
+      (st.bwSets ? '｜自體重量 ' + st.bwSets + ' 組' : '') + (ur2 != null ? '｜組休 ' + ur2 + ' 秒' : '') + '</div>';
   }
   if (e.note) h += '<div class="note">' + esc(e.note) + '</div>';
   return h + '</div>';
 }
+function emptyHTML(msg){
+  return '<div class="empty"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-bolt"/></svg><br>' + msg + '</div>';
+}
 function dayHTML(k, editable){
   var day = state.days[k];
-  if (!day || !day.entries.length) return '<div class="empty">這天還沒有紀錄' + (editable ? '，從上方選一個動作開始吧！' : '') + '</div>';
+  if (!day || !day.entries.length) return emptyHTML('這天還沒有紀錄' + (editable ? '，從上方選一個動作開始吧！' : ''));
   var s = dayStats(day), h = '';
+  if (!editable){
+    var tr = timeRange(day.start, day.end);
+    if (tr) h += '<div class="timeline">🕒 ' + esc(tr) + '</div>';
+  }
   h += '<div class="statgrid"><div class="stat"><b>' + s.sets + '</b><span>總組數</span></div>' +
     '<div class="stat"><b>' + fmtKg(s.volume) + '</b><span>訓練量 kg</span></div>' +
     '<div class="stat"><b>' + s.minutes + '</b><span>有氧 分鐘</span></div></div>';
@@ -862,131 +814,138 @@ function dayHTML(k, editable){
   return h;
 }
 function renderLog(){
+  var mode = state.settings.mode;
   $('logDate').value = selDate;
+  var segs = $('modeSeg').children;
+  for (var i = 0; i < segs.length; i++) segs[i].classList.toggle('on', segs[i].getAttribute('data-v') === mode);
+  $('pickLbl').textContent = mode === 'cardio' ? '選擇有氧項目' : '選擇動作';
   $('logDayTitle').textContent = fmtDateZh(selDate) + (selDate === todayKey() ? ' 今天' : '') + ' 紀錄';
+  renderTimeCard();
   renderChips();
   renderForm();
-  renderTimerCard();
   $('logEntries').innerHTML = dayHTML(selDate, true);
 }
 
-function addRow(row){
-  var day = getDay(selDate, true), e = null;
+/* 完成這組：一次只記 1 組，附上當下時間戳記；今天第一組時自動記開始時間 */
+function addSet(){
+  if (!curEx) return;
+  var wRaw = $('fW').value.trim(), w = bwOn ? null : num(wRaw);
+  var rRaw = $('fReps').value.trim(), reps = rRaw ? int(rRaw) : null;
+  if (!bwOn && wRaw && w === null){ toast('重量格式不正確'); return; }
+  if (rRaw && reps === null){ toast('次數請輸入整數'); return; }
+  if (!bwOn && w === null && reps === null){ toast('請輸入重量或次數'); return; }
+  if (bwOn && reps === null){ toast('自體重量請輸入次數'); return; }
+  var now = new Date(), day = getDay(selDate, true), e = null;
+  if (selDate === todayKey() && !day.start) day.start = hm(now);
   for (var i = day.entries.length - 1; i >= 0; i--)
     if (day.entries[i].name === curEx && day.entries[i].type === 'strength'){ e = day.entries[i]; break; }
-  if (!e){ e = { id: uid(), name: curEx, type: 'strength', rows: [], note: '' }; day.entries.push(e); }
+  if (!e){ e = { id: uid(), name: curEx, type: 'strength', rows: [], minutes: null, note: '', sample: false }; day.entries.push(e); }
+  var row = { w: w, bw: bwOn, reps: reps, sets: 1, rest: null, at: now.getTime() };
   e.rows.push(row);
   e.sample = false;
   save();
   renderLog();
-  if (state.settings.autoTimer && row.rest && !twoActive()) startTimer(row.rest);
-  toast('已新增：' + curEx + ' ' + rowText(row));
-}
-function addSetFromForm(){
-  if (!curEx) return;
-  var q = $('fQuick').value.trim(), row;
-  if (q){
-    var p = parseQuick(q);
-    if (!p){ toast('速記格式看不懂，請用 100*4*4 或 BW*10'); return; }
-    row = { w: p.w, bw: p.bw, reps: p.reps, sets: p.sets, rest: curRest };
-    $('fQuick').value = '';
-    bwOn = p.bw;
-    $('fW').value = p.w != null ? fmtNum(p.w) : '';
-    $('fReps').value = p.reps != null ? p.reps : '';
-  } else {
-    var wRaw = $('fW').value.trim(), w = bwOn ? null : num(wRaw);
-    var rRaw = $('fReps').value.trim(), reps = rRaw ? int(rRaw) : null;
-    var sets = int($('fSets').value) || 1;
-    if (!bwOn && wRaw && w === null){ toast('重量格式不正確'); return; }
-    if (rRaw && reps === null){ toast('次數請輸入整數'); return; }
-    if (!bwOn && w === null && reps === null){ toast('請輸入重量或次數'); return; }
-    if (bwOn && reps === null){ toast('自體重量請輸入次數'); return; }
-    row = { w: w, bw: bwOn, reps: reps, sets: sets, rest: curRest };
-  }
-  $('fSets').value = '1';
-  addRow(row);
-}
-function copyLastSet(){
-  if (!curEx) return;
-  var day = state.days[selDate], last = null;
-  if (day) for (var i = day.entries.length - 1; i >= 0 && !last; i--)
-    if (day.entries[i].name === curEx && day.entries[i].rows && day.entries[i].rows.length)
-      last = day.entries[i].rows[day.entries[i].rows.length - 1];
-  if (last){
-    addRow({ w: last.w, bw: last.bw, reps: last.reps, sets: 1, rest: last.rest != null ? last.rest : curRest });
-    return;
-  }
-  last = lastRowOf(curEx, selDate);
-  if (!last){ toast('還沒有上一組可以複製'); return; }
-  bwOn = !!last.bw;
-  $('fW').value = last.w != null ? fmtNum(last.w) : '';
-  $('fReps').value = last.reps != null ? last.reps : '';
-  renderForm();
-  toast('已帶入上次的數字，確認後按「新增組」');
+  toast('✓ ' + curEx + ' ' + rowText(row) + '（第 ' + entryStats(e).sets + ' 組）');
 }
 function addCardio(){
   if (!curEx) return;
   var mRaw = $('fMin').value.trim(), m = mRaw ? num(mRaw) : null;
   if (mRaw && m === null){ toast('分鐘請輸入數字'); return; }
+  var cs = cleanTime($('fCStart').value), ce = cleanTime($('fCEnd').value);
+  if (m === null && cs && ce) m = minsBetween(cs, ce);
   var note = $('fNote').value.trim();
-  getDay(selDate, true).entries.push({ id: uid(), name: curEx, type: 'cardio', rows: [], minutes: m, note: note });
+  var e = { id: uid(), name: curEx, type: 'cardio', rows: [], minutes: m, note: note, sample: false };
+  if (cs) e.start = cs;
+  if (ce) e.end = ce;
+  getDay(selDate, true).entries.push(e);
   save();
-  $('fMin').value = ''; $('fNote').value = '';
+  $('fMin').value = ''; $('fNote').value = ''; $('fCStart').value = ''; $('fCEnd').value = '';
   renderLog();
-  toast('已新增：' + curEx);
+  toast('✓ 已記錄：' + curEx + (m ? ' ' + m + ' 分鐘' : ''));
 }
 function stepField(id, d){
   var el = $(id);
   if (el.disabled) return;
   var v = num(el.value) || 0;
   v = Math.round((v + d) * 100) / 100;
-  if (id === 'fSets') v = Math.max(1, v);
   if (v < 0) v = 0;
   el.value = fmtNum(v);
+}
+/* 完成今日訓練：今天且有重訓 → 記結束時間（已記過會先確認），再跳到總覽 */
+function finishDay(){
+  var day = state.days[selDate];
+  if (!day || !day.entries.length){ toast('這天還沒有紀錄'); return; }
+  if (hasStrength(day) && isLive(selDate)){
+    var now = hm(new Date());
+    if (!day.start) day.start = firstSetTime(day) || now;
+    if (!day.end || (day.end !== now && confirm('已記錄結束時間 ' + day.end + '，要改成現在 ' + now + ' 嗎？'))) day.end = now;
+    save();
+  }
+  showTab('sum');
+  var tr = timeRange(day.start, day.end);
+  toast('訓練完成，辛苦了！' + (day.start && day.end ? ' ' + tr : ''));
 }
 
 /* ---- 編輯 / 刪除 (modal) ---- */
 function openModal(html){ $('modalBody').innerHTML = html; $('modal').classList.remove('hidden'); }
 function closeModal(){ $('modal').classList.add('hidden'); $('modalBody').innerHTML = ''; }
 var modalSave = null;
+var MODAL_BTNS = '<div class="btns"><button data-act="modalClose">取消</button><button class="btn-primary" data-act="modalSave">儲存</button></div>';
 function editRow(ei, ri){
-  var e = state.days[selDate].entries[ei], r = e.rows[ri];
-  openModal('<h3>編輯：' + esc(e.name) + '</h3>' +
-    '<label class="check" style="color:inherit"><input type="checkbox" id="mBW"' + (r.bw ? ' checked' : '') + '> 自體重量（BW）</label>' +
+  var e = state.days[selDate].entries[ei], r = e.rows[ri], multi = (r.sets || 1) > 1;
+  openModal('<h3>編輯這組：' + esc(e.name) + '</h3>' +
+    '<label class="check"><input type="checkbox" id="mBW"' + (r.bw ? ' checked' : '') + '> 自體重量（BW）</label>' +
     '<div class="fieldgrid">' +
     '<div><div class="lbl">重量 kg</div><input type="text" id="mW" inputmode="decimal" value="' + (r.w != null ? esc(fmtNum(r.w)) : '') + '"></div>' +
     '<div><div class="lbl">次數</div><input type="text" id="mReps" inputmode="numeric" value="' + (r.reps != null ? r.reps : '') + '"></div>' +
-    '<div><div class="lbl">組數</div><input type="text" id="mSets" inputmode="numeric" value="' + (r.sets || 1) + '"></div>' +
-    '<div><div class="lbl">組休 秒</div><input type="text" id="mRest" inputmode="numeric" value="' + (r.rest != null ? r.rest : '') + '"></div>' +
-    '</div><div class="btns"><button data-act="modalClose">取消</button><button class="btn-primary" data-act="modalSave">儲存</button></div>');
+    (multi ? '<div><div class="lbl">組數（舊紀錄）</div><input type="text" id="mSets" inputmode="numeric" value="' + r.sets + '"></div>' : '') +
+    '</div>' + MODAL_BTNS);
   modalSave = function(){
     var bw = $('mBW').checked, w = bw ? null : num($('mW').value), reps = $('mReps').value.trim() ? int($('mReps').value) : null;
     if (!bw && $('mW').value.trim() && w === null){ toast('重量格式不正確'); return false; }
     if ($('mReps').value.trim() && reps === null){ toast('次數請輸入整數'); return false; }
     if (!bw && w === null && reps === null){ toast('請輸入重量或次數'); return false; }
     e.sample = false;
-    r.bw = bw; r.w = w; r.reps = reps; r.sets = int($('mSets').value) || 1;
-    r.rest = $('mRest').value.trim() ? int($('mRest').value) : null;
+    r.bw = bw; r.w = w; r.reps = reps;
+    if (multi) r.sets = int($('mSets').value) || 1;
     return true;
   };
 }
 function editEntry(ei){
-  var e = state.days[selDate].entries[ei];
-  openModal('<h3>編輯動作</h3>' +
+  var e = state.days[selDate].entries[ei], c = e.type === 'cardio';
+  openModal('<h3>編輯' + (c ? '有氧' : '動作') + '</h3>' +
     '<div class="lbl">名稱</div><input type="text" id="mName" value="' + esc(e.name) + '">' +
-    (e.type === 'cardio' ? '<div class="lbl">時間（分鐘）</div><input type="text" id="mMin" inputmode="numeric" value="' + (e.minutes != null ? e.minutes : '') + '">' : '') +
-    '<div class="lbl">筆記</div><textarea id="mNote">' + esc(e.note || '') + '</textarea>' +
-    '<div class="btns"><button data-act="modalClose">取消</button><button class="btn-primary" data-act="modalSave">儲存</button></div>');
+    (c ? '<div class="lbl">時間（分鐘）</div><input type="text" id="mMin" inputmode="numeric" value="' + (e.minutes != null ? e.minutes : '') + '">' +
+      '<div class="fieldgrid"><div><div class="lbl">開始</div><input type="time" id="mCS" value="' + esc(e.start || '') + '"></div>' +
+      '<div><div class="lbl">結束</div><input type="time" id="mCE" value="' + esc(e.end || '') + '"></div></div>' : '') +
+    '<div class="lbl">筆記</div><textarea id="mNote">' + esc(e.note || '') + '</textarea>' + MODAL_BTNS);
   modalSave = function(){
-    var name = $('mName').value.trim();
+    var name = $('mName').value.trim().slice(0, 60);
     if (!name){ toast('名稱不可空白'); return false; }
-    if (e.type === 'cardio'){
+    if (c){
       var mv = $('mMin').value.trim(), m = mv ? num(mv) : null;
       if (mv && m === null){ toast('分鐘請輸入數字'); return false; }
       e.minutes = m;
+      var cs = cleanTime($('mCS').value), ce = cleanTime($('mCE').value);
+      if (cs) e.start = cs; else delete e.start;
+      if (ce) e.end = ce; else delete e.end;
     }
     e.name = name; e.sample = false; ensureEx(name, e.type);
     e.note = $('mNote').value.trim();
+    return true;
+  };
+}
+function editTimes(){
+  var day = state.days[selDate];
+  if (!day || !day.entries.length){ toast('這天還沒有紀錄，先記一組再調整時間'); return; }
+  openModal('<h3>開始 / 結束時間</h3><div class="small muted">' + esc(fmtDateZh(selDate)) + '・清空欄位＝不記錄</div>' +
+    '<div class="fieldgrid"><div><div class="lbl">開始</div><input type="time" id="mStart" value="' + esc(day.start || '') + '"></div>' +
+    '<div><div class="lbl">結束</div><input type="time" id="mEnd" value="' + esc(day.end || '') + '"></div></div>' +
+    '<div class="btns"><button data-act="clearTimes">清除時間</button></div>' + MODAL_BTNS);
+  modalSave = function(){
+    var s = cleanTime($('mStart').value), en = cleanTime($('mEnd').value);
+    if (s) day.start = s; else delete day.start;
+    if (en) day.end = en; else delete day.end;
     return true;
   };
 }
@@ -1000,7 +959,7 @@ function showTextModal(title, text){
 /* ---- 總覽 ---- */
 function renderSum(){
   $('sumDate').value = selDate;
-  $('sumBody').innerHTML = '<div class="sumtitle">' + esc(fmtDateZh(selDate)) + '</div>' + dayHTML(selDate, false);
+  $('sumBody').innerHTML = '<div class="sumtitle">' + esc(fmtDateZh(selDate)) + ' 訓練總覽</div>' + dayHTML(selDate, false);
 }
 
 /* ---- 日曆 ---- */
@@ -1010,15 +969,17 @@ function renderCal(){
   var h = WEEK_ZH.map(function(w){ return '<div class="wd">' + w + '</div>'; }).join('');
   for (var i = 0; i < first; i++) h += '<div class="cday out"></div>';
   var prefix = calY + '-' + pad(calM + 1) + '-';
-  var mStat = { days: 0, sets: 0, volume: 0, minutes: 0, bwSets: 0 };
+  var mStat = { days: 0, sets: 0, volume: 0, minutes: 0, bwSets: 0, cDays: 0 };
   for (var d = 1; d <= dim; d++){
     var k = prefix + pad(d), day = state.days[k], has = day && day.entries.length;
+    var hs = hasStrength(day), hc = hasCardio(day);
     if (has){
       var s = dayStats(day);
       mStat.days++; mStat.sets += s.sets; mStat.volume += s.volume; mStat.minutes += s.minutes; mStat.bwSets += s.bwSets;
+      if (hc) mStat.cDays++;
     }
-    h += '<button class="cday' + (has ? ' has' : '') + (k === tk ? ' today' : '') + (k === selDate ? ' sel' : '') +
-      '" data-act="calDay" data-k="' + k + '">' + d + '</button>';
+    h += '<button class="cday' + (has ? ' has' : '') + (hc && !hs ? ' conly' : '') + (k === tk ? ' today' : '') + (k === selDate ? ' sel' : '') +
+      '" data-act="calDay" data-k="' + k + '">' + d + '<span class="mk">' + (hs ? '<span class="s">♥</span>' : '') + (hc ? '<span class="c">★</span>' : '') + '</span></button>';
   }
   $('calGrid').innerHTML = h;
   $('calStatTitle').textContent = (calM + 1) + ' 月統計';
@@ -1027,7 +988,7 @@ function renderCal(){
     '<div class="stat"><b>' + fmtKg(mStat.volume) + '</b><span>訓練量 kg</span></div>';
   var all = 0;
   Object.keys(state.days).forEach(function(k){ if (state.days[k].entries.length) all++; });
-  $('calStatsMore').textContent = '有氧 ' + mStat.minutes + ' 分鐘' + (mStat.bwSets ? '・自體重量 ' + mStat.bwSets + ' 組' : '') + '・累計訓練 ' + all + ' 天';
+  $('calStatsMore').textContent = '有氧 ' + mStat.cDays + ' 天・' + mStat.minutes + ' 分鐘' + (mStat.bwSets ? '・自體重量 ' + mStat.bwSets + ' 組' : '') + '・累計訓練 ' + all + ' 天';
   $('calDay').innerHTML = '<div class="sumtitle">' + esc(fmtDateZh(selDate)) + '</div>' + dayHTML(selDate, false);
   renderHist();
 }
@@ -1053,17 +1014,9 @@ function renderHist(){
 }
 
 /* ---- 設定 ---- */
-function applyTheme(){
-  var t = state.settings.theme, root = document.documentElement;
-  if (t === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
-  var dark = t === 'dark' || (t === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  $('themeColor').setAttribute('content', dark ? '#0f1115' : '#f4f5f7');
-}
 function renderSet(){
-  var segs = $('themeSeg').children;
-  for (var i = 0; i < segs.length; i++) segs[i].classList.toggle('on', segs[i].getAttribute('data-v') === state.settings.theme);
   $('exList').innerHTML = state.exercises.map(function(x, i){
-    return '<li><span>' + esc(x.name) + '</span><button class="ibtn" data-act="exType" data-i="' + i + '">' + (x.type === 'cardio' ? '有氧/筆記' : '重訓') +
+    return '<li><span>' + esc(x.name) + '</span><button class="ibtn" data-act="exType" data-i="' + i + '">' + (x.type === 'cardio' ? '有氧' : '重訓') +
       '</button><button class="ibtn del" data-act="exDel" data-i="' + i + '" aria-label="刪除">✕</button></li>';
   }).join('') || '<li class="muted">動作庫是空的</li>';
   renderBanner();
@@ -1112,7 +1065,6 @@ function importText(text){
   if (!confirm('確定要匯入嗎？\n\n備份內有 ' + n + ' 天紀錄、' + st.exercises.length + ' 個動作。\n目前的 ' + cur + ' 天紀錄將被「覆蓋」，此動作無法復原。')) return false;
   state = st;
   save();
-  applyTheme();
   curEx = null;
   toast('匯入完成：' + n + ' 天紀錄');
   renderAll();
@@ -1139,243 +1091,6 @@ function copyText(text, okMsg){
   if (navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
   } else done(fallbackCopy(text));
-}
-
-/* ---- 組休計時器：以結束時間戳記計算，背景回來也準 ---- */
-function unlockAudio(){
-  try {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!actx) actx = new AC();
-    if (actx.state !== 'running' && actx.resume) actx.resume();
-    var buf = actx.createBuffer(1, 1, 22050), src = actx.createBufferSource();
-    src.buffer = buf; src.connect(actx.destination); src.start(0);
-  } catch (e){ actx = null; }
-}
-/* kind：'work' 訓練結束（低→高兩聲）、'rest' 休息結束（快速四聲上升），其他＝原本的組休嗶聲 */
-function beep(kind){
-  try {
-    if (!actx) return;
-    if (actx.state !== 'running' && actx.resume) actx.resume();
-    var notes = kind === 'work' ? [523, 784] : kind === 'rest' ? [1047, 1319, 1568, 2093] : [880, 880, 1320];
-    var gap = kind === 'work' ? 0.3 : kind === 'rest' ? 0.18 : 0.4;
-    var t0 = actx.currentTime + 0.05;
-    for (var i = 0; i < notes.length; i++){
-      var o = actx.createOscillator(), g = actx.createGain(), t = t0 + i * gap;
-      o.type = 'sine'; o.frequency.value = notes[i];
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.6, t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
-      o.connect(g); g.connect(actx.destination);
-      o.start(t); o.stop(t + 0.3);
-    }
-  } catch (e){}
-}
-function alertCue(kind){
-  beep(kind);
-  try { if (navigator.vibrate) navigator.vibrate(kind === 'work' ? [400, 150, 400] : [300, 150, 300, 150, 300]); } catch (e){}
-  var f = $('flash');
-  f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
-}
-function fmtClock(s){ return Math.floor(s / 60) + ':' + pad(s % 60); }
-function twoActive(){ return timer.kind === 'two' && timer.running; }
-function twoCfg(){ var s = state.settings; return { work: s.twoWork, rest: s.twoRest, autoNext: s.twoAutoNext }; }
-function runInterval(){ clearInterval(timer.iv); timer.iv = setInterval(tick, 250); }
-/* 計時列的文字與按鈕（狀態改變時呼叫；每 250ms 的 tick 只更新數字） */
-function renderBar(){
-  var bar = $('timerBar'), two = timer.kind === 'two', b = [], lbl;
-  bar.classList.toggle('two', two);
-  bar.classList.toggle('ph-work', two && timer.running && timer.phase === 'work');
-  bar.classList.toggle('ph-rest', two && timer.running && timer.phase === 'rest');
-  if (!two){
-    lbl = timer.running ? '組休中・' + timer.total + ' 秒' : '組休結束！開始下一組 💪';
-    b = [['timerAdd', '+15秒'], ['timerStop', timer.running ? '停止' : '關閉']];
-  } else if (timer.running){
-    lbl = (timer.paused ? '⏸ 已暫停・' : '') + (timer.phase === 'work' ? '① 訓練中' + (curEx ? '・' + curEx : '') : '② 組間休息');
-    b = [['twoPause', timer.paused ? '▶ 繼續' : '❚❚ 暫停'],
-      timer.phase === 'work' ? ['twoFinish', '✓ 提前完成'] : ['timerAdd', '+15秒'],
-      ['timerStop', '↺ 重設']];
-  } else {
-    lbl = '休息結束，準備下一組！';
-    b = [['twoStart', '▶ 開始下一組'], ['timerStop', '關閉']];
-  }
-  $('tLbl').textContent = lbl;
-  $('tBtns').innerHTML = b.map(function(x){ return '<button data-act="' + x[0] + '">' + x[1] + '</button>'; }).join('');
-}
-function startTimer(sec){
-  sec = int(sec);
-  if (!sec){ toast('請先選擇組休秒數'); return; }
-  if (twoActive()){ toast('兩段式計時進行中，請先在計時列按「重設」'); return; }
-  unlockAudio();
-  clearTimeout(timer.hideT);
-  timer.kind = 'simple'; timer.phase = ''; timer.paused = false;
-  timer.end = Date.now() + sec * 1000; timer.total = sec; timer.running = true;
-  var bar = $('timerBar');
-  bar.classList.remove('hidden', 'done');
-  renderBar();
-  runInterval();
-  tick();
-}
-function tick(){
-  if (!timer.running) return;
-  var now = Date.now();
-  if (timer.kind === 'two' && !timer.paused){
-    var ev = advanceTwo(timer, now, twoCfg());
-    if (ev.length) onTwoEvents(ev);
-    if (!timer.running) return;
-  }
-  var ms = timer.paused ? timer.left : timer.end - now, left = Math.max(0, Math.ceil(ms / 1000));
-  $('tTime').textContent = fmtClock(left);
-  $('tProg').style.width = Math.min(100, Math.max(0, 100 - (ms / (timer.total * 1000)) * 100)) + '%';
-  if (timer.kind === 'simple' && ms <= 0) timerDone();
-}
-function timerDone(){
-  timer.running = false;
-  clearInterval(timer.iv);
-  var bar = $('timerBar');
-  bar.classList.add('done');
-  $('tTime').textContent = '0:00';
-  renderBar();
-  alertCue();
-  clearTimeout(timer.hideT);
-  timer.hideT = setTimeout(function(){ if (!timer.running) $('timerBar').classList.add('hidden'); }, 15000);
-}
-function stopTimer(){
-  timer.running = false; timer.paused = false; clearInterval(timer.iv);
-  if (timer.kind === 'two'){ timer.phase = ''; saveRun(); }
-  $('timerBar').classList.add('hidden');
-}
-
-/* ---- 兩段式：訓練倒數 → 組數 +1 → 組間休息倒數 ---- */
-function twoStart(){
-  if (twoActive()){ toast('計時進行中，請用下方計時列操作'); return; }
-  unlockAudio();
-  clearTimeout(timer.hideT);
-  timer.kind = 'two'; timer.running = true; timer.paused = false; timer.phase = 'work';
-  timer.setNo++;
-  timer.total = state.settings.twoWork; timer.end = Date.now() + timer.total * 1000;
-  $('timerBar').classList.remove('hidden', 'done');
-  saveRun(); renderBar(); runInterval(); tick();
-}
-function twoPause(){
-  tick(); /* 先補上已經跨過的階段 */
-  if (!twoActive()) return;
-  if (timer.paused){ unlockAudio(); timer.end = Date.now() + timer.left; timer.paused = false; }
-  else { timer.left = Math.max(0, timer.end - Date.now()); timer.paused = true; }
-  saveRun(); renderBar(); tick();
-}
-/* 提前完成：把結束時間設成現在，走和自然倒數結束完全相同的路徑（同一組只會 +1 一次） */
-function twoFinish(){
-  if (!twoActive() || timer.phase !== 'work') return;
-  timer.paused = false; timer.end = Date.now();
-  tick();
-}
-function onTwoEvents(ev){
-  var done = 0, last = ev[ev.length - 1].type, msg = '';
-  ev.forEach(function(e){ if (e.type === 'workDone' && e.setNo > timer.counted){ timer.counted = e.setNo; done++; } });
-  if (done){
-    if (recordTimerSets(done)) msg = '已完成 ' + done + ' 組，' + curEx + ' 組數 +' + done + '！';
-    else { timer.pending += done; msg = '已完成 ' + done + ' 組！尚未選擇重訓動作，選好後可「補記」'; }
-  }
-  if (last === 'restDone'){
-    if (timer.running) msg = (msg ? msg + ' ' : '') + '休息結束，開始下一組！';
-    else {
-      clearInterval(timer.iv);
-      $('tTime').textContent = '0:00'; $('tProg').style.width = '100%';
-      $('timerBar').classList.add('done');
-      if (!msg) msg = '休息結束，準備下一組！';
-    }
-  }
-  saveRun();
-  renderBar();
-  renderAll();
-  alertCue(last === 'workDone' ? 'work' : 'rest');
-  if (msg) toast(msg);
-}
-/* 從紀錄表單取得「這一組」：需要已選重訓動作且重量/次數有效；不跳任何提示（可能在背景觸發） */
-function formRowForTimer(){
-  var ex = curEx && findEx(curEx);
-  if (!curEx || (ex && ex.type !== 'strength')) return null;
-  var wRaw = $('fW').value.trim(), w = bwOn ? null : num(wRaw);
-  var rRaw = $('fReps').value.trim(), reps = rRaw ? int(rRaw) : null;
-  if (!bwOn && wRaw && w === null) return null;
-  if (rRaw && reps === null) return null;
-  if (bwOn ? reps === null : (w === null && reps === null)) return null;
-  return { w: w, bw: bwOn, reps: reps, sets: 1, rest: state.settings.twoRest };
-}
-function recordTimerSets(n){
-  var row = formRowForTimer();
-  if (!row) return false;
-  row.sets = n;
-  var day = getDay(selDate, true), e = null;
-  for (var i = day.entries.length - 1; i >= 0; i--)
-    if (day.entries[i].name === curEx && day.entries[i].type === 'strength'){ e = day.entries[i]; break; }
-  if (!e){ e = { id: uid(), name: curEx, type: 'strength', rows: [], note: '' }; day.entries.push(e); }
-  mergeSetRow(e, row);
-  e.sample = false;
-  save();
-  return true;
-}
-/* 計時狀態另存一個鍵（不動原本的訓練資料格式），頁面被 iOS 回收重開後可接續 */
-function saveRun(){
-  if (memoryOnly) return;
-  try {
-    localStorage.setItem(RUN_KEY, JSON.stringify({ pending: timer.pending, setNo: timer.setNo, counted: timer.counted,
-      run: twoActive() ? { phase: timer.phase, end: timer.end, total: timer.total, paused: timer.paused, left: timer.left } : null }));
-  } catch (e){}
-}
-function restoreRun(){
-  var o = null;
-  try { o = JSON.parse(localStorage.getItem(RUN_KEY) || 'null'); } catch (e){}
-  if (!o || typeof o !== 'object') return;
-  timer.pending = cleanNum(o.pending) || 0; timer.setNo = cleanNum(o.setNo) || 0; timer.counted = cleanNum(o.counted) || 0;
-  var r = o.run;
-  if (r && (r.phase === 'work' || r.phase === 'rest') && cleanNum(r.end)){
-    timer.kind = 'two'; timer.running = true; timer.phase = r.phase; timer.end = r.end;
-    timer.total = cleanNum(r.total) || 60; timer.paused = !!r.paused; timer.left = cleanNum(r.left) || 0;
-    $('timerBar').classList.remove('hidden');
-    renderBar(); runInterval(); tick();
-  }
-}
-function renderTimerCard(){
-  var s = state.settings, two = s.timerMode === 'two';
-  var segs = $('tModeSeg').children;
-  for (var i = 0; i < segs.length; i++) segs[i].classList.toggle('on', segs[i].getAttribute('data-v') === s.timerMode);
-  $('tSimpleInfo').classList.toggle('hidden', two);
-  $('tTwoBox').classList.toggle('hidden', !two);
-  [['Work', 'workChips'], ['Rest', 'rest2Chips']].forEach(function(p){
-    var v = s['two' + p[0]], preset = false, chips = $(p[1]).children;
-    $('t' + p[0] + 'Val').textContent = fmtClock(v);
-    for (var j = 0; j < chips.length; j++){
-      var on = +chips[j].getAttribute('data-v') === v;
-      chips[j].classList.toggle('on', on); if (on) preset = true;
-    }
-    var m = $('t' + p[0] + 'M'), sec = $('t' + p[0] + 'S');
-    if (document.activeElement !== m && document.activeElement !== sec){
-      m.value = preset ? '' : Math.floor(v / 60); sec.value = preset ? '' : v % 60;
-    }
-  });
-  $('tAutoNext').checked = !!s.twoAutoNext;
-  renderTimerTarget();
-}
-function renderTimerTarget(){
-  var row = formRowForTimer();
-  $('tTarget').textContent = row ? '每完成一組會自動記到：' + curEx + ' ' + rowText(row) + '（組數 +1）'
-    : curEx ? '「' + curEx + '」不是重訓或重量/次數未填：完成的組數會先暫存在計時器。'
-    : '尚未選擇動作：完成的組數會先暫存在計時器，選好動作後可補記。';
-  $('tPending').classList.toggle('hidden', !timer.pending);
-  $('tPendingTxt').textContent = '⏱ 計時器已完成 ' + timer.pending + ' 組，尚未記錄。';
-  $('tBackfillBtn').textContent = row ? '補記 ' + timer.pending + ' 組到「' + curEx + '」' : '請先選動作再補記';
-  $('tBackfillBtn').disabled = !row;
-  if (twoActive()) renderBar(); /* 計時中換動作時，計時列上的動作名稱跟著更新 */
-}
-function onMmss(kind){
-  var m = $('t' + kind + 'M').value.trim(), s = $('t' + kind + 'S').value.trim();
-  var mi = m ? int(m) : 0, si = s ? int(s) : 0;
-  if (mi === null || si === null) return;
-  var v = cleanSec(mi * 60 + si);
-  if (v === null) return;
-  state.settings['two' + kind] = v; save(); renderTimerCard();
 }
 
 /* ---- 分頁 ---- */
@@ -1410,36 +1125,25 @@ function onClick(ev){
     case 'dayPrev': setDate(addDays(selDate, -1)); break;
     case 'dayNext': setDate(addDays(selDate, 1)); break;
     case 'today': setDate(todayKey()); break;
+    case 'mode': setMode(el.getAttribute('data-v')); renderLog(); break;
     case 'pickEx': if (state.exercises[ii]) pickExercise(state.exercises[ii].name); break;
     case 'pickEntry': if (day && day.entries[ei]){ ensureEx(day.entries[ei].name, day.entries[ei].type); pickExercise(day.entries[ei].name); } break;
-    case 'newType': newType = el.getAttribute('data-v'); renderChips(); break;
     case 'addEx': {
       var nm = $('exSearch').value.trim().slice(0, 60);
       if (!nm) break;
-      ensureEx(nm, newType); save(); pickExercise(nm); toast('已加入動作庫：' + nm);
-      break;
-    }
-    case 'setType': {
-      var ex = findEx(curEx); if (ex){ ex.type = el.getAttribute('data-v'); save(); renderForm(); }
+      ensureEx(nm, state.settings.mode); save(); pickExercise(nm); toast('已加入：' + nm);
       break;
     }
     case 'step': stepField(el.getAttribute('data-f'), parseFloat(el.getAttribute('data-d'))); break;
     case 'toggleBW': bwOn = !bwOn; renderForm(); break;
-    case 'rest': {
-      var v = int(el.getAttribute('data-v'));
-      curRest = curRest === v ? null : v; state.settings.rest = curRest; save(); $('fRest').value = ''; renderForm();
-      break;
-    }
-    case 'addSet': addSetFromForm(); break;
-    case 'copyLast': copyLastSet(); break;
-    case 'startTimer': startTimer(curRest); break;
+    case 'addSet': addSet(); break;
     case 'addCardio': addCardio(); break;
-    case 'finish':
-      if (!day || !day.entries.length){ toast('這天還沒有紀錄'); break; }
-      showTab('sum'); toast('訓練完成，辛苦了！'); break;
+    case 'finish': finishDay(); break;
+    case 'editTimes': editTimes(); break;
+    case 'clearTimes': $('mStart').value = ''; $('mEnd').value = ''; break;
     case 'editRow': if (day && day.entries[ei] && day.entries[ei].rows[ri]) editRow(ei, ri); break;
     case 'delRow':
-      if (day && day.entries[ei] && confirm('刪除這一組「' + rowText(day.entries[ei].rows[ri]) + '」？')){
+      if (day && day.entries[ei] && day.entries[ei].rows[ri] && confirm('刪除這一組「' + rowText(day.entries[ei].rows[ri]) + '」？')){
         day.entries[ei].rows.splice(ri, 1);
         if (!day.entries[ei].rows.length) day.entries.splice(ei, 1);
         cleanupDay(selDate); save(); renderAll();
@@ -1447,7 +1151,7 @@ function onClick(ev){
       break;
     case 'editEntry': if (day && day.entries[ei]) editEntry(ei); break;
     case 'delEntry':
-      if (day && day.entries[ei] && confirm('刪除整個動作「' + day.entries[ei].name + '」及其所有組數？')){
+      if (day && day.entries[ei] && confirm('刪除「' + day.entries[ei].name + '」' + (day.entries[ei].type === 'strength' ? '及其所有組數' : '') + '？')){
         day.entries.splice(ei, 1); cleanupDay(selDate); save(); renderAll();
       }
       break;
@@ -1475,7 +1179,6 @@ function onClick(ev){
       if (importText(txt)) closeModal();
       break;
     }
-    case 'theme': state.settings.theme = el.getAttribute('data-v'); save(); applyTheme(); renderSet(); break;
     case 'addExSet': {
       var n2 = $('newExName').value.trim().slice(0, 60);
       if (!n2) break;
@@ -1483,7 +1186,7 @@ function onClick(ev){
       ensureEx(n2, 'strength'); save(); $('newExName').value = ''; renderSet(); toast('已新增：' + n2);
       break;
     }
-    case 'exType': if (state.exercises[ii]){ var x = state.exercises[ii]; x.type = x.type === 'cardio' ? 'strength' : 'cardio'; save(); renderSet(); } break;
+    case 'exType': if (state.exercises[ii]){ var x = state.exercises[ii]; x.type = x.type === 'cardio' ? 'strength' : 'cardio'; if (curEx === x.name) curEx = null; save(); renderSet(); } break;
     case 'exDel':
       if (state.exercises[ii] && confirm('從動作庫刪除「' + state.exercises[ii].name + '」？（歷史紀錄會保留）')){
         if (curEx === state.exercises[ii].name) curEx = null;
@@ -1496,28 +1199,9 @@ function onClick(ev){
       if (confirm('確定要清除「所有」訓練紀錄與動作庫嗎？\n建議先匯出備份。此動作無法復原。') && confirm('再確認一次：真的要全部清除？')){
         state = defaultState(); curEx = null;
         try { localStorage.removeItem(STORE_KEY); } catch (e){}
-        stopTimer(); timer.pending = 0; saveRun();
-        save(); applyTheme(); toast('已清除所有資料'); renderAll();
+        save(); toast('已清除所有資料'); renderAll();
       }
       break;
-    case 'timerAdd':
-      if (timer.running){ if (timer.paused) timer.left += 15000; else timer.end += 15000; timer.total += 15; if (timer.kind === 'two') saveRun(); tick(); }
-      else startTimer(15);
-      break;
-    case 'timerStop': stopTimer(); break;
-    case 'tMode': state.settings.timerMode = el.getAttribute('data-v'); save(); renderTimerCard(); break;
-    case 'tWork': case 'tRest':
-      state.settings[act === 'tWork' ? 'twoWork' : 'twoRest'] = int(el.getAttribute('data-v')); save(); renderTimerCard(); break;
-    case 'twoStart': twoStart(); break;
-    case 'twoPause': twoPause(); break;
-    case 'twoFinish': twoFinish(); break;
-    case 'tBackfill': {
-      var pn = timer.pending;
-      if (pn && recordTimerSets(pn)){ timer.pending = 0; saveRun(); renderAll(); toast('已補記 ' + pn + ' 組：' + curEx); }
-      else toast('請先選擇重訓動作並填好重量/次數');
-      break;
-    }
-    case 'tPendingClear': timer.pending = 0; saveRun(); renderTimerTarget(); break;
   }
 }
 function loadSample(){
@@ -1550,36 +1234,22 @@ function removeSample(){
 
 function init(){
   state = loadState();
+  /* 舊版計時器的暫存狀態已不再使用，順手清掉（訓練資料本身不受影響） */
+  try { localStorage.removeItem(STORE_KEY + '.timer'); } catch (e){}
   selDate = todayKey();
   var d = new Date(); calY = d.getFullYear(); calM = d.getMonth();
-  curRest = state.settings.rest === undefined ? 90 : state.settings.rest;
-  applyTheme();
   renderBanner();
   document.addEventListener('click', onClick);
   $('exSearch').addEventListener('input', renderChips);
   $('exSearch').addEventListener('keydown', function(e){
     if (e.key !== 'Enter') return;
     e.preventDefault();
-    var v = this.value.trim(); if (!v) return;
+    var v = this.value.trim().slice(0, 60); if (!v) return;
     var ex = findEx(v);
     if (ex) pickExercise(ex.name);
-    else { ensureEx(v.slice(0, 60), newType); save(); pickExercise(v.slice(0, 60)); }
+    else { ensureEx(v, state.settings.mode); save(); pickExercise(v); }
   });
-  $('fQuick').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); addSetFromForm(); } });
-  $('fRest').addEventListener('input', function(){
-    var v = int(this.value);
-    curRest = v || null; state.settings.rest = curRest; save();
-    var chips = $('restChips').querySelectorAll('.chip');
-    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', +chips[i].getAttribute('data-v') === curRest);
-  });
-  $('autoTimer').addEventListener('change', function(){ state.settings.autoTimer = this.checked; save(); });
-  $('tAutoNext').addEventListener('change', function(){ state.settings.twoAutoNext = this.checked; save(); });
-  ['Work', 'Rest'].forEach(function(k){
-    $('t' + k + 'M').addEventListener('input', function(){ onMmss(k); });
-    $('t' + k + 'S').addEventListener('input', function(){ onMmss(k); });
-  });
-  $('fW').addEventListener('input', renderTimerTarget);
-  $('fReps').addEventListener('input', renderTimerTarget);
+  $('fReps').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); this.blur(); addSet(); } });
   $('logDate').addEventListener('change', function(){ setDate(this.value); });
   $('sumDate').addEventListener('change', function(){ setDate(this.value); });
   $('histSel').addEventListener('change', function(){ histName = this.value; renderHist(); });
@@ -1592,20 +1262,19 @@ function init(){
     rd.onerror = function(){ alert('無法讀取檔案'); };
     rd.readAsText(f);
   });
+  /* 切回 App 時更新「已進行 N 分鐘」；若已經換日（主畫面 App 常常不會重新載入），
+     原本停在「舊的今天」就跳到新的今天——除非那天的訓練還在進行中（跨午夜） */
+  var lastToday = selDate;
   document.addEventListener('visibilitychange', function(){
-    if (document.visibilityState === 'visible'){
-      if (timer.running) tick();
-      if (actx && actx.state !== 'running' && actx.resume) actx.resume();
+    if (document.visibilityState !== 'visible') return;
+    var t = todayKey();
+    if (t !== lastToday){
+      if (selDate === lastToday && !openSession(selDate)){ selDate = t; var nd = new Date(); calY = nd.getFullYear(); calM = nd.getMonth(); }
+      lastToday = t;
     }
+    renderAll();
   });
-  if (window.matchMedia){
-    var mq = window.matchMedia('(prefers-color-scheme: dark)');
-    var onMq = function(){ if (state.settings.theme === 'auto') applyTheme(); };
-    if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
-  }
   renderAll();
-  restoreRun();
-  renderTimerTarget();
 }
 
 if (typeof document !== 'undefined') {
